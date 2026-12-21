@@ -1574,3 +1574,14 @@ a.contact-channel:hover .contact-channel-action{border-color:#555}
   .site-header .wordmark img{width:170px;height:56px}
   .site-header .wordmark span{font-size:11px}
 }
+
+
+/* BLOCO + CRIAR — interação contínua, sem transição para logotipo */
+.name-origin{cursor:pointer;}
+.origin-equation{width:100%;}
+.origin-word,.origin-plus{transition:transform .8s cubic-bezier(.16,1,.3,1),letter-spacing .8s cubic-bezier(.16,1,.3,1);}
+.name-origin.is-active .origin-block{transform:translateX(9px);letter-spacing:-.065em;}
+.name-origin.is-active .origin-create{transform:translateX(-9px);letter-spacing:-.065em;}
+.name-origin.is-active .origin-plus{transform:rotate(45deg) scale(1.12);color:var(--ink);}
+@media(max-width:520px){.name-origin.is-active .origin-block{transform:translateX(5px)}.name-origin.is-active .origin-create{transform:translateX(-5px)}}
+@media(prefers-reduced-motion:reduce){.origin-word,.origin-plus{transition:none!important}}
