@@ -1039,3 +1039,16 @@ a.contact-channel:hover .contact-channel-action{border-color:#555}
   .contact-channel{min-height:112px;padding:14px}
   .contact-channel strong{font-size:16px}
 }
+
+
+/* Assinatura tipográfica: origem do nome BLOCOAR */
+.name-origin{position:relative;z-index:2;display:grid;grid-template-columns:auto 20px auto;grid-template-rows:auto auto;align-items:center;column-gap:13px;row-gap:5px;width:max-content;max-width:100%;margin:-10px 0 24px 3px}
+.name-origin-parts{display:flex;align-items:center;gap:10px;font:500 12px/1 var(--mono);letter-spacing:.12em}
+.name-origin-parts span:first-child{font-weight:500}
+.name-origin-parts span:last-child{font-weight:500;color:#777}
+.name-origin-parts b{font:400 18px/1 var(--display);color:#999}
+.name-origin-equals{font:400 15px/1 var(--mono);color:#999;text-align:center}
+.name-origin>strong{font:700 19px/.95 var(--display);letter-spacing:-.075em}
+.name-origin p{grid-column:1/-1;margin:3px 0 0;font:10px/1.5 var(--mono);letter-spacing:.015em;color:#666;max-width:390px}
+@media(max-width:800px){.name-origin{margin:-8px 0 20px 2px}}
+@media(max-width:520px){.name-origin{column-gap:9px;row-gap:6px}.name-origin-parts{font-size:10px;gap:7px}.name-origin>strong{font-size:17px}.name-origin p{font-size:9px;max-width:310px}}
