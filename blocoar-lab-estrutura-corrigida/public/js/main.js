@@ -56,7 +56,7 @@
       const range = Math.max(hero.offsetHeight, window.innerHeight, 1);
       const progress = Math.min(Math.max(y / range, 0), 1);
       const rotation = progress * 360;
-      brandSymbol.style.rotate = `${rotation.toFixed(1)}deg`;
+      brandSymbol.style.setProperty('--symbol-rotation', `${rotation.toFixed(1)}deg`);
     }
     scheduled = false;
   };
