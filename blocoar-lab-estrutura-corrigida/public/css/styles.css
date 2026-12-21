@@ -1794,3 +1794,51 @@ a.contact-channel:hover .contact-channel-action{border-color:#555}
 @media(prefers-reduced-motion:reduce){
   .site-header .wordmark,.site-header .main-nav,.site-header .main-nav a,.site-header .main-nav a::after{transition:none!important}
 }
+
+
+/* BLOCO + CRIAR — ajuste de largura para nunca cortar a composição */
+.name-origin{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  overflow:visible;
+}
+.origin-equation{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;
+  justify-content:stretch;
+  gap:clamp(5px,1.2vw,16px);
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  box-sizing:border-box;
+}
+.origin-word{
+  min-width:0;
+  max-width:100%;
+  white-space:nowrap;
+  font-size:clamp(30px,6.1vw,76px);
+  letter-spacing:-.105em;
+}
+.origin-block{text-align:left}
+.origin-create{text-align:right}
+.origin-plus{
+  flex:none;
+  width:clamp(22px,2.8vw,36px);
+  min-width:0;
+}
+@media(max-width:800px){
+  .name-origin{width:100%;max-width:100%}
+  .origin-word{font-size:clamp(29px,7.2vw,58px)}
+}
+@media(max-width:520px){
+  .origin-equation{gap:clamp(4px,1.4vw,8px)}
+  .origin-word{font-size:clamp(25px,8vw,40px);letter-spacing:-.11em}
+  .origin-plus{width:clamp(20px,5vw,26px);font-size:clamp(23px,5.5vw,29px)!important}
+}
+@media(max-width:360px){
+  .origin-word{font-size:clamp(22px,7.6vw,27px)}
+  .origin-equation{gap:4px}
+}
