@@ -69,23 +69,5 @@
 
   updateScrollEffects();
 
-  // Construção sequencial da assinatura: BLOCO, + e CRIAR.
-  const nameOrigin = document.querySelector("#name-origin");
-  if (nameOrigin) {
-    const reduceNameMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    nameOrigin.classList.remove("is-built");
-    if (reduceNameMotion) {
-      nameOrigin.classList.remove("is-pending");
-      nameOrigin.classList.add("is-built");
-    } else {
-      nameOrigin.classList.add("is-pending");
-      window.requestAnimationFrame(() => {
-        window.requestAnimationFrame(() => {
-          nameOrigin.classList.remove("is-pending");
-          nameOrigin.classList.add("is-built");
-        });
-      });
-    }
-  }
 
 })();
