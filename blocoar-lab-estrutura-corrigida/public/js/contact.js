@@ -54,12 +54,15 @@
     }
     if (current === 3) {
       const name = form.elements.name;
+      const phone = form.elements.phone;
       const email = form.elements.email;
-      if (!name.value.trim() || !email.value.trim() || !email.validity.valid) {
+      if (!name.value.trim() || !phone.value.trim() || !email.value.trim() || !email.validity.valid) {
         root.querySelector('[data-error="contact"]').textContent = !name.value.trim()
           ? "Conte seu nome para personalizarmos a conversa."
-          : "Informe um e-mail válido para podermos retornar.";
-        (!name.value.trim() ? name : email).focus();
+          : !phone.value.trim()
+            ? "Informe seu telefone para podermos falar com você."
+            : "Informe um e-mail válido para podermos retornar.";
+        (!name.value.trim() ? name : !phone.value.trim() ? phone : email).focus();
         return false;
       }
     }
@@ -74,6 +77,7 @@
       "DETALHES: " + (value("details") || "Ainda não informado."),
       "",
       "NOME: " + value("name"),
+      "TELEFONE: " + value("phone"),
       "E-MAIL: " + value("email"),
       "EMPRESA / MARCA: " + (value("company") || "Não informado."),
       "",
@@ -85,6 +89,7 @@
       ["ETAPA", value("stage")],
       ["DETALHES", value("details") || "Ainda não informado."],
       ["NOME", value("name")],
+      ["TELEFONE", value("phone")],
       ["E-MAIL", value("email")],
       ["EMPRESA", value("company") || "Não informado."]
     ];
