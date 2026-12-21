@@ -123,6 +123,10 @@ if (host) {
   },{passive:false});
 
   toggle?.addEventListener("click",()=>{
+    if (progress >= 1) {
+      progress = 0;
+      layerMeshes.forEach(m => m.visible = false);
+    }
     running=!running;
     toggle.innerHTML=running?'PAUSAR IMPRESSÃO <span>Ⅱ</span>':'INICIAR IMPRESSÃO <span>↗</span>';
     status.textContent=running?"IMPRESSÃO EM ANDAMENTO":"IMPRESSÃO PAUSADA";
@@ -160,6 +164,5 @@ if (host) {
     }
     renderer.render(scene,camera);
   }
-  if(!reduceMotion) requestAnimationFrame(animate);
-  else {layerMeshes.forEach((m,i)=>m.visible=i<3);renderer.render(scene,camera);}
+  requestAnimationFrame(animate);
 }
