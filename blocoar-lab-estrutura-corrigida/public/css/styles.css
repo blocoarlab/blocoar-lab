@@ -1332,3 +1332,112 @@ a.contact-channel:hover .contact-channel-action{border-color:#555}
 @media(prefers-reduced-motion:reduce){
   .name-origin-parts b{transform:none}
 }
+
+/* HOME — nova direção gráfica: decomposição e síntese do nome */
+.name-origin{
+  position:relative;
+  isolation:isolate;
+  display:block;
+  width:min(100%,590px);
+  min-height:0;
+  margin:0 0 31px;
+  padding:15px 17px 13px;
+  overflow:hidden;
+  border:1px solid #bdbdb6;
+  background:#e9e9e4;
+}
+.origin-topline{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-bottom:13px;border-bottom:1px solid #c5c5be;
+  color:#666;font:8px var(--mono);letter-spacing:.14em;
+}
+.origin-equation{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);
+  align-items:center;
+  gap:7px;
+  padding:24px 0 21px;
+}
+.origin-word{
+  display:block;
+  white-space:nowrap;
+  font:700 clamp(39px,5.2vw,64px)/.82 var(--display);
+  letter-spacing:-.105em;
+}
+.origin-block{color:#111;text-align:left}
+.origin-create{
+  color:transparent;
+  -webkit-text-stroke:1.4px #111;
+  text-align:right;
+}
+.origin-plus{
+  width:32px;height:32px;
+  display:grid;place-items:center;
+  background:#171717;color:#f3f3f0;
+  font:400 22px/1 var(--display);
+  transform:rotate(45deg);
+}
+.origin-result{
+  position:relative;
+  display:flex;align-items:center;
+  min-height:66px;
+  padding:9px 13px;
+  background:#171717;color:#f3f3f0;
+}
+.origin-result-mark{
+  width:42px;height:42px;flex:0 0 42px;
+  display:grid;place-items:center;
+  margin-right:13px;
+  border:1px solid #777;
+  color:#f3f3f0;
+  font:700 23px var(--display);
+}
+.origin-result strong{
+  font:700 clamp(27px,4vw,42px)/.9 var(--display);
+  letter-spacing:-.09em;
+}
+.origin-result-note{
+  margin-left:auto;padding-left:12px;
+  color:#aaa;text-align:right;
+  font:8px/1.45 var(--mono);letter-spacing:.1em;
+}
+.origin-caption{
+  max-width:390px;margin:12px 0 0;
+  color:#555;font:9px/1.6 var(--mono);
+}
+.origin-coordinate{
+  position:absolute;right:17px;bottom:15px;
+  color:#999;font:7px var(--mono);letter-spacing:.1em;
+}
+.hero h1{
+  margin:0 0 27px;
+  font:700 clamp(62px,8.5vw,112px)/.82 var(--display);
+  letter-spacing:-.105em;
+}
+@media(max-width:800px){
+  .hero-copy{padding-top:46px}
+  .name-origin{width:min(100%,570px);margin-bottom:26px}
+  .origin-word{font-size:clamp(39px,8vw,61px)}
+  .hero h1{font-size:clamp(58px,10.5vw,88px)}
+}
+@media(max-width:520px){
+  .hero-copy{padding-top:36px}
+  .name-origin{padding:13px 12px 12px;margin-bottom:23px}
+  .origin-topline{font-size:7px;padding-bottom:11px}
+  .origin-equation{grid-template-columns:minmax(0,1fr) 27px minmax(0,1fr);gap:5px;padding:21px 0 18px}
+  .origin-word{font-size:clamp(29px,9.1vw,42px)}
+  .origin-plus{width:25px;height:25px;font-size:17px}
+  .origin-result{min-height:56px;padding:8px}
+  .origin-result-mark{width:34px;height:34px;flex-basis:34px;margin-right:9px;font-size:19px}
+  .origin-result strong{font-size:clamp(24px,7vw,32px)}
+  .origin-result-note{font-size:7px;padding-left:7px}
+  .origin-caption{font-size:8px;max-width:260px;margin-top:10px}
+  .origin-coordinate{display:none}
+  .hero h1{font-size:clamp(50px,12.8vw,68px);line-height:.86;margin-bottom:20px}
+}
+@media(max-width:380px){
+  .origin-word{font-size:27px}
+  .origin-result strong{font-size:23px}
+  .hero h1{font-size:48px}
+}
