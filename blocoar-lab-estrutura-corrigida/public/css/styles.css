@@ -1538,3 +1538,8 @@ a.contact-channel:hover .contact-channel-action{border-color:#555}
 @media(prefers-reduced-motion:reduce){
   .origin-result,.origin-result img{transition:none!important;filter:none!important}
 }
+
+
+/* LOGO OFICIAL — arquivo único logoblocoar.png em todas as aplicações */
+.wordmark img{object-fit:contain;object-position:center;background:transparent}
+.hero-brand-symbol{object-fit:contain}
