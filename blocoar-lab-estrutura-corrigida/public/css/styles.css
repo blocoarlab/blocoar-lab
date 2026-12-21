@@ -1443,66 +1443,53 @@ a.contact-channel:hover .contact-channel-action{border-color:#555}
 }
 
 
-/* HOME — assinatura tipográfica cinética BLOCOAR: movimento fluido */
+/* HOME — assinatura minimalista BLOCOAR */
 .name-origin{
   position:relative;z-index:3;display:block;width:min(100%,650px);
-  min-height:0;margin:0 0 32px;padding:8px 0 0;
-  overflow:visible;border:0;background:transparent;isolation:auto;
+  min-height:0;margin:0 0 34px;padding:0;
+  overflow:visible;border:0;background:transparent;
 }
 .origin-letters{
-  display:flex;align-items:center;justify-content:flex-start;
-  gap:clamp(12px,1.9vw,23px);width:max-content;max-width:100%;
-  font:600 clamp(48px,7.1vw,91px)/.95 var(--display);
-  letter-spacing:-.09em;color:var(--ink);
-  transition:gap 1.05s cubic-bezier(.16,1,.3,1);
-  will-change:gap;
+  display:flex;align-items:baseline;justify-content:flex-start;
+  gap:clamp(5px,.9vw,12px);width:max-content;max-width:100%;
+  color:var(--ink);
+  font:600 clamp(54px,7.5vw,96px)/.95 var(--display);
+  letter-spacing:-.075em;
+  transition:gap 1.1s cubic-bezier(.22,1,.36,1);
 }
 .origin-letters span{
   display:block;position:relative;
-  transform:translate3d(0,0,0) rotate(0);
-  transition:transform 1s cubic-bezier(.16,1,.3,1),opacity .7s ease;
-  transition-delay:calc(var(--i)*55ms);
-  will-change:transform;
+  transform:none;
+  transition:transform 1.1s cubic-bezier(.22,1,.36,1);
 }
 .origin-letters .origin-join{
-  margin-left:clamp(18px,2.7vw,34px);
-  transition:margin 1.05s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);
+  margin-left:clamp(17px,2.6vw,31px);
+  transition:margin 1.1s cubic-bezier(.22,1,.36,1);
 }
 .name-origin.is-formed .origin-letters{gap:0}
 .name-origin.is-formed .origin-letters .origin-join{margin-left:0}
-.name-origin:not(.is-formed) .origin-letters span:nth-child(1){transform:translate3d(0,7px,0) rotate(-3deg)}
-.name-origin:not(.is-formed) .origin-letters span:nth-child(2){transform:translate3d(0,-6px,0) rotate(2deg)}
-.name-origin:not(.is-formed) .origin-letters span:nth-child(3){transform:translate3d(0,5px,0) rotate(-2deg)}
-.name-origin:not(.is-formed) .origin-letters span:nth-child(4){transform:translate3d(0,-5px,0) rotate(2deg)}
-.name-origin:not(.is-formed) .origin-letters span:nth-child(5){transform:translate3d(0,6px,0) rotate(-2deg)}
-.name-origin:not(.is-formed) .origin-letters span:nth-child(6){transform:translate3d(0,-5px,0) rotate(2deg)}
-.name-origin:not(.is-formed) .origin-letters span:nth-child(7){transform:translate3d(0,5px,0) rotate(-2deg)}
 .origin-explanation{
-  display:flex;align-items:center;gap:9px;margin-top:15px;
-  color:#777;font:9px var(--mono);letter-spacing:.16em;
+  display:flex;align-items:center;gap:7px;margin-top:12px;
+  color:#858585;font:8px var(--mono);letter-spacing:.12em;
 }
 .origin-explanation i{font-style:normal;color:#aaa}
-.origin-caption{margin:8px 0 0;color:#777;font:9px/1.6 var(--mono);letter-spacing:.015em}
-.name-origin:focus-visible{outline:1px solid #888;outline-offset:9px}
+.name-origin:focus-visible{outline:1px solid #999;outline-offset:8px}
 @media(hover:hover){
   .name-origin:hover .origin-letters{gap:0}
   .name-origin:hover .origin-letters .origin-join{margin-left:0}
-  .name-origin:hover .origin-letters span{transform:translate3d(0,0,0) rotate(0)}
 }
 @media(max-width:800px){
-  .origin-letters{font-size:clamp(48px,10vw,76px);gap:clamp(10px,1.8vw,16px)}
-  .origin-letters .origin-join{margin-left:clamp(14px,2.2vw,22px)}
+  .origin-letters{font-size:clamp(52px,10.5vw,78px);gap:clamp(5px,1vw,9px)}
+  .origin-letters .origin-join{margin-left:clamp(15px,2.3vw,23px)}
 }
 @media(max-width:520px){
-  .name-origin{margin-bottom:25px;padding-top:5px}
-  .origin-letters{font-size:clamp(42px,12vw,61px);gap:clamp(7px,1.7vw,11px)}
-  .origin-letters .origin-join{margin-left:12px}
-  .origin-explanation{margin-top:12px;font-size:8px}
-  .origin-caption{font-size:8px}
+  .name-origin{margin-bottom:27px}
+  .origin-letters{font-size:clamp(43px,12.5vw,62px);gap:5px}
+  .origin-letters .origin-join{margin-left:13px}
+  .origin-explanation{margin-top:10px;font-size:7px}
 }
 @media(prefers-reduced-motion:reduce){
-  .origin-letters,.origin-letters span,.origin-letters .origin-join{transition:none;will-change:auto}
+  .origin-letters,.origin-letters span,.origin-letters .origin-join{transition:none}
   .name-origin .origin-letters{gap:0}
   .name-origin .origin-letters .origin-join{margin-left:0}
-  .name-origin .origin-letters span{transform:none!important}
 }
