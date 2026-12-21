@@ -77,11 +77,19 @@
       }
     }, { threshold: 0.35, rootMargin: "0px 0px -5% 0px" });
     observer.observe(nameOrigin);
-    nameOrigin.addEventListener("click", formName);
+    const toggleName = () => {
+      window.clearTimeout(animationTimer);
+      if (nameOrigin.classList.contains("is-formed")) {
+        nameOrigin.classList.remove("is-formed");
+      } else {
+        nameOrigin.classList.add("is-formed");
+      }
+    };
+    nameOrigin.addEventListener("click", toggleName);
     nameOrigin.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        formName();
+        toggleName();
       }
     });
   }
