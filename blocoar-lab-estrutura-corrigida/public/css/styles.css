@@ -2031,3 +2031,9 @@ a.contact-channel:hover .contact-channel-action{border-color:#555}
 .products-coming-copy p{max-width:390px;color:#c4c4c4;font-size:13px;line-height:1.8}
 .products-coming-copy .text-link{display:inline-flex;margin-top:16px;color:#fff;border-color:#aaa}
 @media(max-width:700px){.home-products-panel,.products-intro-grid,.products-coming-panel{grid-template-columns:1fr}.home-products-panel{min-height:0}.home-products-art{min-height:330px}.products-intro-grid{gap:28px;padding:42px 0 55px}.products-coming-graphic{min-height:280px}.products-coming-copy{padding:34px 28px 42px}}
+
+/* Impressora CoreXY fechada — detalhe do modelo e fallback */
+.fallback-frame{width:min(68%,370px);height:72%;border-width:14px 14px 18px;transform:translateY(-4%) rotateY(-12deg);border-color:#101214}
+.fallback-frame::before,.fallback-frame::after{width:12px;background:linear-gradient(90deg,#92999b,#202427)}
+.fallback-bed i{width:125px;height:30px;margin:-38px auto 0;background:#d8d8d2;clip-path:polygon(0 25%,50% 0,100% 25%,100% 78%,50% 100%,0 78%);font:700 9px var(--mono);color:#111}
+.fallback-object{width:120px;height:24px;bottom:31%;left:calc(50% - 60px);clip-path:none;background:#e8e8e2;color:#111;display:grid;place-items:center;font:700 12px var(--display);letter-spacing:.08em;transform:perspective(300px) rotateX(8deg);box-shadow:0 5px 0 #aaa,0 10px 18px #0008}
