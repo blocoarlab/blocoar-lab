@@ -2037,3 +2037,41 @@ a.contact-channel:hover .contact-channel-action{border-color:#555}
 .fallback-frame::before,.fallback-frame::after{width:12px;background:linear-gradient(90deg,#92999b,#202427)}
 .fallback-bed i{width:125px;height:30px;margin:-38px auto 0;background:#d8d8d2;clip-path:polygon(0 25%,50% 0,100% 25%,100% 78%,50% 100%,0 78%);font:700 9px var(--mono);color:#111}
 .fallback-object{width:120px;height:24px;bottom:31%;left:calc(50% - 60px);clip-path:none;background:#e8e8e2;color:#111;display:grid;place-items:center;font:700 12px var(--display);letter-spacing:.08em;transform:perspective(300px) rotateX(8deg);box-shadow:0 5px 0 #aaa,0 10px 18px #0008}
+
+
+/* CORREÇÃO DEFINITIVA — BLOCO + CRIAR: sequência sem regras antigas conflitantes */
+.hero-copy .name-origin{min-height:clamp(76px,9vw,112px);overflow:visible}
+.hero-copy .origin-equation{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(5px,1.2vw,16px);width:100%}
+.hero-copy .origin-word{display:block;min-width:0;white-space:nowrap;font-size:clamp(30px,6.1vw,76px);letter-spacing:-.105em}
+.hero-copy .origin-block{text-align:left}
+.hero-copy .origin-create{text-align:right}
+.hero-copy .origin-plus{display:block;width:clamp(22px,2.8vw,36px);text-align:center;color:#858585;font-size:clamp(26px,3.5vw,43px);font-weight:300;line-height:1}
+.hero-copy .name-origin .origin-word,
+.hero-copy .name-origin .origin-plus{opacity:1;clip-path:none;transform:none;animation:none}
+.hero-copy .name-origin.is-pending .origin-word,
+.hero-copy .name-origin.is-pending .origin-plus{opacity:0}
+.hero-copy .name-origin.is-pending .origin-block{clip-path:inset(0 100% 0 0);transform:translateY(9px)}
+.hero-copy .name-origin.is-pending .origin-plus{transform:translateY(7px) scale(.72)}
+.hero-copy .name-origin.is-pending .origin-create{clip-path:inset(0 100% 0 0);transform:translateY(9px)}
+.hero-copy .name-origin.is-built .origin-block{animation:blocoar-word-build 1.05s cubic-bezier(.16,1,.3,1) .08s both}
+.hero-copy .name-origin.is-built .origin-plus{animation:blocoar-plus-build .52s cubic-bezier(.16,1,.3,1) 1.28s both}
+.hero-copy .name-origin.is-built .origin-create{animation:blocoar-word-build 1.05s cubic-bezier(.16,1,.3,1) 1.95s both}
+@media(max-width:800px){.hero-copy .origin-word{font-size:clamp(29px,7.2vw,58px)}}
+@media(max-width:520px){.hero-copy .origin-equation{gap:clamp(4px,1.4vw,8px)}.hero-copy .origin-word{font-size:clamp(25px,8vw,40px);letter-spacing:-.11em}.hero-copy .origin-plus{width:clamp(20px,5vw,26px);font-size:clamp(23px,5.5vw,29px)}}
+@media(max-width:360px){.hero-copy .origin-word{font-size:clamp(22px,7.6vw,27px)}.hero-copy .origin-equation{gap:4px}}
+@media(prefers-reduced-motion:reduce){
+  .hero-copy .name-origin .origin-word,.hero-copy .name-origin .origin-plus{opacity:1;clip-path:none;transform:none;animation:none}
+}
+
+/* Símbolo com rotação contínua suave, independente da rolagem */
+.hero-art .hero-brand-symbol{rotate:0deg;animation:blocoar-symbol-spin 28s linear infinite}
+@keyframes blocoar-symbol-spin{from{rotate:0deg}to{rotate:360deg}}
+@media(prefers-reduced-motion:reduce){.hero-art .hero-brand-symbol{animation:none;rotate:0deg}}
+
+/* Área da impressora — enquadramento do novo modelo */
+.printer-canvas-wrap canvas{display:block;width:100%;height:100%;touch-action:none}
+.printer-stage{isolation:isolate}
+.printer-stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 58%,transparent 38%,rgba(0,0,0,.12) 100%);z-index:1}
+.printer-canvas-wrap{position:relative;z-index:2}
+.printer-readout,.printer-stage-index{z-index:3}
+@media(prefers-reduced-motion:reduce){.hero-art .hero-brand-symbol{animation:none}}
