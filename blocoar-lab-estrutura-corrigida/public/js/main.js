@@ -61,27 +61,15 @@
 
   updateScrollEffects();
 
-  // BLOCO + CRIAR se transforma em BLOCOAR; ativar novamente repete a sequência.
+  // Interação sutil entre BLOCO e CRIAR, sem formar outra marca.
   const nameOrigin = document.querySelector("#name-origin");
   if (nameOrigin) {
-    let animationTimer;
-    const formName = () => {
-      window.clearTimeout(animationTimer);
-      nameOrigin.classList.remove("is-formed");
-      animationTimer = window.setTimeout(() => nameOrigin.classList.add("is-formed"), 950);
-    };
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        formName();
-        observer.disconnect();
-      }
-    }, { threshold: 0.35, rootMargin: "0px 0px -5% 0px" });
-    observer.observe(nameOrigin);
-    nameOrigin.addEventListener("click", formName);
+    const toggleInteraction = () => nameOrigin.classList.toggle("is-active");
+    nameOrigin.addEventListener("click", toggleInteraction);
     nameOrigin.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        formName();
+        toggleInteraction();
       }
     });
   }
