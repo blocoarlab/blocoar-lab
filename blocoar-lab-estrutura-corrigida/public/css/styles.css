@@ -516,3 +516,66 @@ body.menu-open::after {
 @media(prefers-reduced-motion:reduce) {
   .machine-action {transition:none}
 }
+
+
+/* Correção de visibilidade e fallback para a impressora 3D */
+.machine-section { display:block; min-height:520px; }
+.machine-layout { min-width:0; }
+.printer-stage { min-height:340px; }
+.printer-canvas-wrap { display:block; width:100%; height:100%; min-height:340px; }
+.printer-canvas-wrap canvas { width:100% !important; height:100% !important; }
+.printer-fallback {
+  position:absolute; inset:0; display:grid; place-items:center;
+  perspective:900px; overflow:hidden;
+  background:radial-gradient(ellipse at 50% 55%,#4b4b48 0%,#252524 56%,#1b1b1a 100%);
+}
+.fallback-frame {
+  position:absolute; width:min(62%,330px); height:74%;
+  border:12px solid #111; border-bottom:0; transform:translateY(-5%) rotateY(-18deg);
+  box-shadow:inset 0 0 0 2px #696966, 18px 22px 40px #0007;
+}
+.fallback-frame::before,.fallback-frame::after {
+  content:""; position:absolute; top:0; bottom:0; width:9px; background:linear-gradient(90deg,#777,#171717);
+}
+.fallback-frame::before {left:7%}.fallback-frame::after {right:7%}
+.fallback-frame i {
+  position:absolute; top:12%; left:10%; right:10%; height:9px;
+  background:linear-gradient(#aaa,#333); box-shadow:0 3px 8px #000;
+}
+.fallback-frame b {
+  position:absolute; top:12%; left:42%; width:48px; height:42px;
+  background:linear-gradient(135deg,#777,#111); border:2px solid #aaa;
+  box-shadow:0 8px 15px #0008;
+}
+.fallback-frame span {
+  position:absolute; top:24%; left:48%; width:9px; height:62%;
+  background:linear-gradient(90deg,#999,#222);
+}
+.fallback-frame em {
+  position:absolute; bottom:0; left:-13%; right:-13%; height:13px;
+  background:linear-gradient(#777,#191919); transform:skewX(-18deg);
+}
+.fallback-bed {
+  position:absolute; width:54%; height:13px; bottom:22%; left:23%;
+  background:linear-gradient(#ddd,#777); transform:rotateX(58deg) rotateZ(-8deg);
+  box-shadow:0 16px 24px #0008;
+}
+.fallback-bed i {
+  display:block; width:70px; height:42px; margin:-48px auto 0;
+  background:repeating-linear-gradient(0deg,#ddd 0 3px,#aaa 3px 5px);
+  transform:skewY(-8deg); box-shadow:8px 10px 14px #0008;
+}
+.fallback-object {
+  position:absolute; width:58px; height:42px; bottom:30%; left:calc(50% - 29px);
+  background:linear-gradient(135deg,#eee,#888);
+  clip-path:polygon(0 25%,50% 0,100% 25%,100% 80%,50% 100%,0 80%);
+  opacity:.9;
+}
+.fallback-caption {
+  position:absolute; top:18px; left:18px; color:#bbb;
+  font:9px var(--mono); letter-spacing:.1em;
+}
+@media(max-width:850px) {
+  .machine-section {min-height:0}
+  .printer-stage,.printer-canvas-wrap {min-height:340px}
+}
