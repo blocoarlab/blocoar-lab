@@ -2531,3 +2531,37 @@ body:has(main > .hero) main > .hero::after{
   }
   body:has(main > .hero) main > .hero::after{opacity:.13!important;background-size:54px 54px!important}
 }
+
+
+/* BLOCO + CRIAR — o sinal de + só vira um bloco quadrado no hover */
+.hero-copy .name-origin .origin-plus{
+  position:relative!important;
+  display:grid!important;
+  place-items:center!important;
+  width:clamp(25px,3vw,38px)!important;
+  height:clamp(25px,3vw,38px)!important;
+  padding:0!important;
+  border:1px solid transparent!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#111!important;
+  font:300 clamp(25px,3vw,36px)/1 var(--display)!important;
+  box-shadow:none!important;
+  transform:none!important;
+  transition:background .28s ease,color .28s ease,border-color .28s ease,transform .28s cubic-bezier(.2,.75,.25,1)!important;
+}
+@media(hover:hover) and (pointer:fine){
+  .hero-copy .name-origin:hover .origin-plus{
+    border-color:#111!important;
+    background:#111!important;
+    color:#fff!important;
+    transform:rotate(90deg)!important;
+  }
+}
+@media(max-width:520px){
+  .hero-copy .name-origin .origin-plus{
+    width:clamp(22px,6vw,29px)!important;
+    height:clamp(22px,6vw,29px)!important;
+    font-size:clamp(22px,6vw,28px)!important;
+  }
+}
