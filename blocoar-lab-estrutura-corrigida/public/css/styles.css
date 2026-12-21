@@ -1545,23 +1545,32 @@ a.contact-channel:hover .contact-channel-action{border-color:#555}
 .hero-brand-symbol{object-fit:contain}
 
 
-/* CABEÇALHO — logo ampliada sem distorção ou recorte */
+/* CABEÇALHO — logo em tamanho de destaque, mantendo proporção original */
+.site-header{height:104px}
+.site-header .wordmark{gap:7px}
 .site-header .wordmark img{
-  width:clamp(170px,17vw,220px);
-  height:58px;
+  width:clamp(230px,22vw,285px);
+  height:82px;
   object-fit:contain;
   object-position:left center;
   background:transparent;
 }
+.site-header .wordmark span{font-size:14px}
 @media(max-width:1000px){
-  .site-header .wordmark img{width:178px;height:54px}
+  .site-header{height:96px}
+  .site-header .wordmark img{width:250px;height:76px}
 }
 @media(max-width:800px){
-  .site-header .wordmark img{width:166px;height:52px}
+  .site-header{height:88px}
+  .site-header .wordmark img{width:220px;height:70px}
 }
 @media(max-width:520px){
-  .site-header .wordmark img{width:150px;height:46px}
+  .site-header{height:80px;gap:8px}
+  .site-header .wordmark img{width:190px;height:62px}
+  .site-header .wordmark span{font-size:12px}
 }
 @media(max-width:360px){
-  .site-header .wordmark img{width:136px;height:42px}
+  .site-header{height:74px}
+  .site-header .wordmark img{width:170px;height:56px}
+  .site-header .wordmark span{font-size:11px}
 }
