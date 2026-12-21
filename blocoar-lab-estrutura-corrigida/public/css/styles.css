@@ -1221,3 +1221,114 @@ a.contact-channel:hover .contact-channel-action{border-color:#555}
   .name-origin>strong{font-size:22px}
   .hero h1{font-size:49px}
 }
+
+
+/* HOME — composição gráfica da origem do nome */
+.hero-copy{max-width:720px;padding-top:58px}
+.name-origin{
+  isolation:isolate;
+  position:relative;
+  width:min(100%,590px);
+  min-height:228px;
+  margin:0 0 30px;
+  padding:19px 22px 17px;
+  display:grid;
+  grid-template-columns:1fr;
+  grid-template-rows:auto auto auto auto;
+  gap:0;
+  overflow:hidden;
+  border:1px solid #bdbdb6;
+  background:rgba(247,247,244,.72);
+}
+.name-origin::before{
+  content:"IDENTIDADE / BLOCOAR — 001";
+  grid-column:1;
+  margin:0 0 17px;
+  color:#777;
+  font:8px var(--mono);
+  letter-spacing:.16em;
+}
+.name-origin::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:170px;
+  height:170px;
+  right:-84px;
+  top:42px;
+  border:1px solid rgba(17,17,17,.17);
+  transform:rotate(45deg);
+  box-shadow:0 0 0 17px rgba(17,17,17,.025),0 0 0 34px rgba(17,17,17,.02);
+}
+.name-origin-parts{
+  grid-column:1;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);
+  align-items:center;
+  gap:12px;
+  width:100%;
+  font:700 clamp(43px,5.4vw,67px)/.85 var(--display);
+  letter-spacing:-.105em;
+}
+.name-origin-parts span:first-child{color:#111;text-align:left}
+.name-origin-parts span:last-child{color:#858585;text-align:right}
+.name-origin-parts b{
+  width:42px;height:42px;
+  display:grid;place-items:center;
+  border:0;border-radius:0;
+  background:#171717;color:#f3f3f0;
+  font:400 27px/1 var(--display);
+  transform:rotate(45deg);
+}
+.name-origin-parts b::first-letter{transform:rotate(-45deg)}
+.name-origin-equals{display:none}
+.name-origin>strong{
+  grid-column:1;
+  justify-self:start;
+  display:block;
+  width:100%;
+  margin:15px 0 0;
+  padding:8px 12px 10px;
+  background:#171717;
+  color:#f3f3f0;
+  font:700 clamp(24px,3.2vw,35px)/1 var(--display);
+  letter-spacing:-.075em;
+}
+.name-origin p{
+  grid-column:1;
+  max-width:440px;
+  margin:13px 0 0;
+  color:#666;
+  font:9px/1.65 var(--mono);
+  letter-spacing:.025em;
+}
+.hero h1{
+  margin:0 0 26px;
+  font:700 clamp(62px,8.5vw,112px)/.82 var(--display);
+  letter-spacing:-.105em;
+}
+@media(max-width:800px){
+  .hero-copy{padding-top:46px}
+  .name-origin{width:min(100%,570px);min-height:0;margin-bottom:25px}
+  .name-origin-parts{font-size:clamp(39px,8vw,62px)}
+  .hero h1{font-size:clamp(58px,10.5vw,88px)}
+}
+@media(max-width:520px){
+  .hero-copy{padding-top:36px}
+  .name-origin{padding:15px 14px 14px;margin-bottom:23px}
+  .name-origin::before{font-size:7px;margin-bottom:15px}
+  .name-origin-parts{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:7px;font-size:clamp(30px,9.2vw,43px)}
+  .name-origin-parts b{width:31px;height:31px;font-size:20px}
+  .name-origin>strong{font-size:24px;margin-top:13px;padding:8px 10px}
+  .name-origin p{font-size:8px;line-height:1.6;margin-top:11px;max-width:300px}
+  .hero h1{font-size:clamp(50px,12.8vw,68px);line-height:.86;margin-bottom:20px}
+}
+@media(max-width:380px){
+  .name-origin-parts{font-size:28px;gap:5px}
+  .name-origin-parts b{width:27px;height:27px}
+  .name-origin>strong{font-size:22px}
+  .hero h1{font-size:48px}
+}
+@media(prefers-reduced-motion:reduce){
+  .name-origin-parts b{transform:none}
+}
