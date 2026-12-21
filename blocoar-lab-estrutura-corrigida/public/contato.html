@@ -12,6 +12,7 @@
   <link rel="icon" type="image/png" href="/assets/Gemini_Generated_Image_x2kty3x2kty3x2kt.png">
   <link rel="stylesheet" href="/css/styles.css">
   <script src="/js/main.js" defer></script>
+  <script src="/js/contact.js" defer></script>
   
 </head>
 <body>
@@ -25,10 +26,66 @@
   </header>
   <main class="inner-page">
     <section class="page-hero"><div class="page-hero-meta"><span>BLOCOAR LAB / CONTATO</span><span>DO BLOCO À CRIAÇÃO.</span></div><p class="eyebrow">BLOCOAR LAB — CONTATO</p><h1>VAMOS DAR<br><em>FORMA A ELA.</em></h1></section>
-    <section class="contact section-pad" id="contato">
-      <div class="section-tag"><span>06 / CONTATO</span><span>SEU PROJETO PODE COMEÇAR AQUI.</span></div>
-      <p class="eyebrow">TEM UMA IDEIA?</p><h2>VAMOS DAR<br><span>FORMA A ELA.</span></h2>
-      <a class="contact-link" href="/contato.html">FALE COM A BLOCOAR <span>↗</span></a>
+    <section class="contact-experience section-pad" id="contato">
+      <div class="section-tag"><span>06 / VAMOS CONVERSAR</span><span>UMA IDEIA DE CADA VEZ. UM PASSO MAIS PERTO.</span></div>
+      <div class="contact-intro">
+        <div><p class="eyebrow">SEU PRÓXIMO PROJETO COMEÇA COM UMA CONVERSA</p><h2>VAMOS<br><em>CONVERSAR?</em></h2></div>
+        <p class="contact-intro-note">Conte um pouco do que está imaginando. Vamos organizar sua ideia juntos e entender como transformar intenção em projeto.</p>
+      </div>
+      <div class="contact-workspace">
+        <aside class="contact-aside">
+          <span class="contact-aside-index">BLOCOAR / 06.01</span>
+          <div class="contact-aside-art" aria-hidden="true"><span class="contact-art-ring"></span><span class="contact-art-block"></span><span class="contact-art-cross">+</span></div>
+          <p class="contact-aside-title">TODA CRIAÇÃO<br>COMEÇA EM ALGUM LUGAR.</p>
+          <p class="contact-aside-copy">Não precisa ter tudo definido. Uma referência, uma necessidade ou uma ideia inicial já são um ótimo começo.</p>
+          <div class="contact-direct">
+            <span class="contact-direct-label">PREFERE FALAR DIRETO?</span>
+            <a href="https://www.instagram.com/blocoarlab/" target="_blank" rel="noopener noreferrer">INSTAGRAM <span>↗</span></a>
+            <button class="contact-whatsapp" type="button" disabled aria-disabled="true" title="WhatsApp estará disponível em breve">WHATSAPP <span>EM BREVE</span></button>
+          </div>
+        </aside>
+        <div class="contact-flow" data-contact-flow>
+          <div class="contact-flow-head"><div><span class="contact-step-kicker">SEU PROJETO, NOSSO PRÓXIMO PASSO</span><span class="contact-step-count" data-step-count>01 / 03</span></div><div class="contact-progress" role="progressbar" aria-label="Progresso do briefing" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><span data-progress></span></div></div>
+          <form id="project-contact-form" novalidate>
+            <section class="contact-step is-active" data-step="1" aria-labelledby="contact-step-one">
+              <p class="contact-question-index">01 — PONTO DE PARTIDA</p><h3 id="contact-step-one">O que você está<br><em>imaginando?</em></h3><p class="contact-step-help">Escolha a opção que mais se aproxima da sua ideia. A gente ajusta o caminho juntos.</p>
+              <div class="contact-choice-grid">
+                <label class="contact-choice"><input type="radio" name="projectType" value="Desenvolvimento de produto"><span class="choice-number">01</span><strong>Desenvolver um produto</strong><small>Uma ideia nova que precisa ganhar forma.</small></label>
+                <label class="contact-choice"><input type="radio" name="projectType" value="Protótipo"><span class="choice-number">02</span><strong>Criar um protótipo</strong><small>Testar, validar e evoluir um conceito.</small></label>
+                <label class="contact-choice"><input type="radio" name="projectType" value="Peça personalizada"><span class="choice-number">03</span><strong>Produzir uma peça</strong><small>Uma peça sob medida ou personalizada.</small></label>
+                <label class="contact-choice"><input type="radio" name="projectType" value="Produção em escala"><span class="choice-number">04</span><strong>Produção em escala</strong><small>Uma demanda recorrente ou para empresa.</small></label>
+                <label class="contact-choice contact-choice-wide"><input type="radio" name="projectType" value="Ainda estou explorando"><span class="choice-number">05</span><strong>Ainda estou explorando</strong><small>Tenho uma ideia, mas quero descobrir as possibilidades.</small></label>
+              </div>
+              <p class="contact-error" data-error="projectType" aria-live="polite"></p>
+            </section>
+            <section class="contact-step" data-step="2" aria-labelledby="contact-step-two" hidden>
+              <p class="contact-question-index">02 — CONTEXTO DA IDEIA</p><h3>Em que ponto<br><em>ela está?</em></h3><p class="contact-step-help">Quanto mais contexto, melhor será nossa primeira conversa. Compartilhe só o que já souber.</p>
+              <label class="contact-field"><span>EM QUAL ETAPA VOCÊ ESTÁ?</span><select name="stage" required><option value="">Selecione uma opção</option><option>Tenho apenas a ideia</option><option>Tenho referências ou um desenho</option><option>Já tenho um modelo 3D</option><option>Preciso melhorar algo que já existe</option><option>Preciso produzir algo definido</option></select></label>
+              <label class="contact-field"><span>CONTE UM POUCO MAIS <small>OPCIONAL</small></span><textarea name="details" rows="4" placeholder="Qual problema quer resolver? Como imagina o resultado? Existe alguma medida, material ou prazo importante?"></textarea></label>
+              <p class="contact-field-hint">Não precisa usar termos técnicos. Escreva do seu jeito.</p>
+            </section>
+            <section class="contact-step" data-step="3" aria-labelledby="contact-step-three" hidden>
+              <p class="contact-question-index">03 — PRÓXIMO PASSO</p><h3>Como podemos<br><em>te encontrar?</em></h3><p class="contact-step-help">Deixe um contato para continuarmos a conversa. Ao concluir, você poderá enviar o resumo pelo Instagram.</p>
+              <div class="contact-fields-grid">
+                <label class="contact-field"><span>SEU NOME</span><input name="name" autocomplete="name" required placeholder="Como podemos te chamar?"></label>
+                <label class="contact-field"><span>SEU E-MAIL</span><input name="email" type="email" autocomplete="email" required placeholder="voce@email.com"></label>
+                <label class="contact-field contact-field-wide"><span>EMPRESA / MARCA <small>OPCIONAL</small></span><input name="company" autocomplete="organization" placeholder="Se fizer sentido para o projeto"></label>
+              </div>
+              <p class="contact-error" data-error="contact" aria-live="polite"></p>
+              <p class="contact-privacy-note">Seus dados serão usados apenas para dar continuidade a esta conversa. Este formulário prepara seu briefing no navegador; não envia dados automaticamente.</p>
+            </section>
+            <section class="contact-step contact-finish" data-step="finish" aria-labelledby="contact-finish-title" hidden>
+              <p class="contact-question-index">SEU PRIMEIRO PASSO ESTÁ DADO</p><h3 id="contact-finish-title">IDEIA<br><em>ORGANIZADA.</em></h3><p class="contact-step-help">Confira seu resumo. Você pode copiar tudo e enviar para a BLOCOAR pelo Instagram.</p>
+              <div class="contact-summary" data-summary aria-live="polite"></div>
+              <div class="contact-finish-actions"><button class="contact-button contact-button-primary" type="button" data-copy> COPIAR MEU BRIEFING <span>↗</span></button><a class="contact-button contact-button-light" href="https://www.instagram.com/blocoarlab/" target="_blank" rel="noopener noreferrer">CONTINUAR NO INSTAGRAM <span>↗</span></a></div>
+              <p class="contact-copy-feedback" data-copy-feedback aria-live="polite"></p>
+              <button class="contact-restart" type="button" data-restart>RECOMEÇAR BRIEFING ↺</button>
+            </section>
+            <div class="contact-form-nav" data-form-nav><button class="contact-back" type="button" data-back disabled>← VOLTAR</button><button class="contact-next" type="button" data-next>PRÓXIMO PASSO <span>↗</span></button></div>
+          </form>
+          <noscript><p class="contact-noscript">Para preencher o briefing interativo, habilite o JavaScript no navegador. Você também pode falar conosco pelo <a href="https://www.instagram.com/blocoarlab/" target="_blank" rel="noopener noreferrer">Instagram @blocoarlab</a>.</p></noscript>
+        </div>
+      </div>
     </section>
   </main>
   <footer><a class="wordmark footer-wordmark" href="/index.html"><img src="/assets/Gemini_Generated_Image_37eyyb37eyyb37ey.jpeg" alt="BLOCOAR"><span>LAB</span><i>®</i></a><span>DO BLOCO A CRIAÇÃO.</span><span>© 2026 BLOCOAR LAB</span></footer>
