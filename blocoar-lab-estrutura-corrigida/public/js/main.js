@@ -64,6 +64,7 @@
   // Interação sutil entre BLOCO e CRIAR, sem formar outra marca.
   const nameOrigin = document.querySelector("#name-origin");
   if (nameOrigin) {
+    window.setTimeout(() => nameOrigin.classList.add("is-built"), 650);
     const toggleInteraction = () => nameOrigin.classList.toggle("is-active");
     nameOrigin.addEventListener("click", toggleInteraction);
     nameOrigin.addEventListener("keydown", (event) => {
