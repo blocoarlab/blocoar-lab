@@ -579,3 +579,50 @@ body.menu-open::after {
   .machine-section {min-height:0}
   .printer-stage,.printer-canvas-wrap {min-height:340px}
 }
+
+
+/* BLOCOAR LAB — conceito, missão, visão e valores */
+.purpose-section { background:#f8f8f5; position:relative; overflow:hidden; }
+.purpose-intro { display:grid; grid-template-columns:1.05fr .95fr; gap:8vw; padding:78px 0 82px; }
+.purpose-intro h2 { margin:24px 0 0; font:700 clamp(54px,8vw,108px)/.86 var(--display); letter-spacing:-.095em; }
+.purpose-intro h2 em,.values-heading h3 em { color:transparent; -webkit-text-stroke:1px var(--ink); font-style:normal; }
+.purpose-manifesto { max-width:470px; align-self:end; padding-bottom:5px; }
+.purpose-lead { font:600 clamp(22px,2.5vw,31px)/1.25 var(--display); letter-spacing:-.04em; margin:0 0 22px; }
+.purpose-manifesto p:not(.purpose-lead) { color:#5e5e59; font-size:13px; line-height:1.9; }
+.purpose-signature { display:block; margin-top:28px; font:9px var(--mono); letter-spacing:.09em; }
+.purpose-pillars { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.purpose-pillar { min-height:330px; padding:26px 28px 30px; display:flex; flex-direction:column; align-items:flex-start; }
+.purpose-mission { background:#171717; color:#f3f3f0; }
+.purpose-vision { background:#e6e6e0; color:#111; }
+.pillar-index { font:9px var(--mono); letter-spacing:.1em; opacity:.65; }
+.purpose-pillar h3 { margin:auto 0 20px; font:600 clamp(34px,4vw,54px)/.95 var(--display); letter-spacing:-.075em; }
+.purpose-pillar p { max-width:420px; margin:0; font-size:12px; line-height:1.8; opacity:.72; }
+.values-heading { display:flex; justify-content:space-between; align-items:end; gap:30px; padding:90px 0 34px; }
+.values-heading .eyebrow { align-self:flex-start; }
+.values-heading h3 { margin:0; font:700 clamp(38px,5vw,66px)/.9 var(--display); letter-spacing:-.08em; }
+.values-grid { display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line); }
+.values-grid article { min-height:180px; padding:20px 22px 24px 0; border-bottom:1px solid var(--line); }
+.values-grid article:not(:nth-child(3n+1)) { padding-left:22px; border-left:1px solid var(--line); }
+.values-grid article>span { font:9px var(--mono); color:#858585; }
+.values-grid h4 { margin:30px 0 10px; font:600 13px var(--display); letter-spacing:.015em; }
+.values-grid p { max-width:270px; margin:0; color:#666; font-size:11px; line-height:1.75; }
+@media(max-width:800px) {
+  .purpose-intro { grid-template-columns:1fr; gap:38px; padding:58px 0 60px; }
+  .purpose-manifesto { max-width:620px; }
+  .purpose-pillars { gap:10px; }
+  .purpose-pillar { min-height:300px; padding:22px 20px 24px; }
+  .values-heading { padding-top:68px; }
+}
+@media(max-width:560px) {
+  .purpose-intro h2 { font-size:clamp(52px,14vw,76px); }
+  .purpose-pillars { grid-template-columns:1fr; }
+  .purpose-pillar { min-height:270px; }
+  .purpose-pillar h3 { font-size:46px; }
+  .values-heading { display:block; }
+  .values-heading h3 { margin-top:24px; font-size:48px; }
+  .values-grid { grid-template-columns:1fr 1fr; }
+  .values-grid article { min-height:170px; padding:18px 12px 20px 0; }
+  .values-grid article:not(:nth-child(3n+1)) { padding-left:0; border-left:0; }
+  .values-grid article:nth-child(2n) { padding-left:14px; border-left:1px solid var(--line); }
+  .values-grid h4 { font-size:11px; margin-top:25px; }
+}
