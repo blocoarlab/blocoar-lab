@@ -2079,3 +2079,11 @@ a.contact-channel:hover .contact-channel-action{border-color:#555}
 .printer-canvas-wrap{position:relative;z-index:2}
 .printer-readout,.printer-stage-index{z-index:3}
 @media(prefers-reduced-motion:reduce){.hero-art .hero-brand-symbol{animation:none}}
+
+
+/* BLOCO + CRIAR: assinatura estática; microinteração somente no hover */
+.hero-copy .name-origin .origin-word,.hero-copy .name-origin .origin-plus{opacity:1!important;clip-path:none!important;animation:none!important;transition:transform .45s cubic-bezier(.2,.75,.25,1),letter-spacing .45s ease,color .35s ease!important}
+.hero-copy .name-origin .origin-block,.hero-copy .name-origin .origin-create{transform:none!important}
+.hero-copy .name-origin .origin-plus{transform:none!important;color:#858585!important}
+@media(hover:hover) and (pointer:fine){.hero-copy .name-origin:hover .origin-block{transform:translateX(5px)!important;letter-spacing:-.075em!important}.hero-copy .name-origin:hover .origin-create{transform:translateX(-5px)!important;letter-spacing:-.075em!important}.hero-copy .name-origin:hover .origin-plus{transform:rotate(90deg) scale(1.12)!important;color:#111!important}}
+@media(prefers-reduced-motion:reduce){.hero-copy .name-origin .origin-word,.hero-copy .name-origin .origin-plus{transition:none!important}}
