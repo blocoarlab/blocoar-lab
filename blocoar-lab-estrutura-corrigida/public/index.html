@@ -12,6 +12,7 @@
   <link rel="icon" type="image/png" href="/assets/Gemini_Generated_Image_x2kty3x2kty3x2kt.png">
   <link rel="stylesheet" href="/css/styles.css">
   <script src="/js/main.js" defer></script>
+  <script type="module" src="/js/printer3d.js"></script>
 </head>
 <body>
   <div class="topline"><span>ESTÚDIO DE DESENVOLVIMENTO & FABRICAÇÃO</span><span>BRASIL · 2026</span></div>
@@ -41,6 +42,30 @@
         <span class="art-index">B—001</span>
       </div>
       <div class="hero-foot"><span>DESIGN · DESENVOLVIMENTO · FABRICAÇÃO</span><span>SCROLL PARA EXPLORAR ↓</span></div>
+    </section>
+
+
+    <section class="machine-section" id="laboratorio" aria-labelledby="machine-title">
+      <div class="machine-topline"><span>OBJETO / 001 — FABRICAÇÃO DIGITAL</span><span>INTERAÇÃO 3D · BLOCOAR LAB</span></div>
+      <div class="machine-layout">
+        <div class="machine-copy">
+          <p class="eyebrow">DO DIGITAL AO FÍSICO</p>
+          <h2 id="machine-title">IDEIAS EM<br><span>MOVIMENTO.</span></h2>
+          <p>Uma ideia ganha volume, camada por camada. Explore a máquina, acompanhe o movimento do cabeçote e descubra um pouco do processo que transforma projetos em objetos.</p>
+          <div class="machine-actions">
+            <button class="machine-action primary" id="print-toggle" type="button">INICIAR IMPRESSÃO <span>↗</span></button>
+            <button class="machine-action" id="printer-reset" type="button">REINICIAR VISTA <span>⟲</span></button>
+          </div>
+          <p class="machine-hint">ARRASTE PARA GIRAR · USE O SCROLL PARA APROXIMAR</p>
+        </div>
+        <div class="printer-stage" id="printer-stage">
+          <div class="printer-stage-grid" aria-hidden="true"></div>
+          <div class="printer-canvas-wrap" id="printer-canvas" role="img" aria-label="Modelo tridimensional interativo de uma impressora 3D BLOCOAR"></div>
+          <div class="printer-readout"><span id="printer-status">SISTEMA EM ESPERA</span><span id="printer-progress">00%</span></div>
+          <div class="printer-stage-index">BL—3D / 001</div>
+        </div>
+      </div>
+      <div class="machine-bottomline"><span>PRECISÃO · EXPERIMENTAÇÃO · MATERIALIZAÇÃO</span><span>UM PROCESSO EM CAMADAS ↓</span></div>
     </section>
 
     <section class="intro section-pad" id="sobre">
