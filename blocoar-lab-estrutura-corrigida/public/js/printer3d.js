@@ -159,12 +159,20 @@ async function startPrinter() {
     host.addEventListener("pointermove",pointerMove);
     host.addEventListener("pointerup",pointerUp);
     host.addEventListener("pointercancel",pointerUp);
-    host.addEventListener("wheel",e=>{e.preventDefault();camera.position.multiplyScalar(e.deltaY>0?1.05:.95);camera.position.clampLength(7.5,18);},{passive:false});
+    const cameraTarget=new THREE.Vector3(0,2.25,0);
+    host.addEventListener("wheel",e=>{
+      e.preventDefault();
+      const offset=camera.position.clone().sub(cameraTarget);
+      offset.multiplyScalar(e.deltaY>0?1.07:.93);
+      offset.clampLength(7.5,18);
+      camera.position.copy(cameraTarget).add(offset);
+      camera.lookAt(cameraTarget);
+    },{passive:false});
 
     function resetPrint(){
       progress=0;running=false;
       if(logoMesh) {
-        if(logoMesh.geometry?.type==="ExtrudeGeometry") logoMesh.scale.z=.025;
+        if(logoMesh.geometry?.type==="ExtrudeGeometry") logoMesh.scale.y=.025;
         else logoMesh.scale.y=.03;
       }
       carriage.position.x=0;bed.position.z=0;
@@ -178,7 +186,7 @@ async function startPrinter() {
       status.textContent=running?"IMPRIMINDO LOGOBLOCOAR":"IMPRESSÃO PAUSADA";
     });
     reset?.addEventListener("click",()=>{
-      targetRotation=-.2;targetTilt=0;camera.position.copy(defaultCamera);camera.lookAt(0,2.25,0);
+      targetRotation=-.2;targetTilt=0;camera.position.copy(defaultCamera);camera.lookAt(cameraTarget);
       machine.rotation.y=-.2;resetPrint();
     });
 
