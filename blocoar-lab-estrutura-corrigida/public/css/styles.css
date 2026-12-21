@@ -669,3 +669,120 @@ body.menu-open::after {
   .social-copy h2 { font-size:clamp(42px,11vw,66px); }
   .instagram-card { min-height:250px; }
 }
+
+
+/* BLOCOAR LAB — refinamento visual e responsivo da conexão social */
+.social-section {
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 88% 12%,rgba(255,255,255,.78),transparent 38%),
+    linear-gradient(135deg,#eded e7 0%,#e5e5df 52%,#f1f1ed 100%);
+  background:#e9e9e3;
+}
+.social-section::before {
+  content:"";
+  position:absolute;
+  width:min(62vw,760px);
+  aspect-ratio:1;
+  right:-24vw;
+  top:-42%;
+  border:1px solid rgba(17,17,17,.11);
+  border-radius:50%;
+  box-shadow:0 0 0 36px rgba(17,17,17,.025),0 0 0 72px rgba(17,17,17,.02),0 0 0 108px rgba(17,17,17,.015);
+  pointer-events:none;
+}
+.social-section>.section-tag,.social-content {position:relative;z-index:1}
+.social-content {
+  grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);
+  gap:clamp(32px,7vw,110px);
+  padding-top:clamp(42px,6vw,82px);
+}
+.social-copy {max-width:760px}
+.social-copy .eyebrow {display:flex;align-items:center;gap:12px;color:#6c6c66}
+.social-copy .eyebrow::before {content:"";width:24px;height:1px;background:currentColor}
+.social-copy h2 {
+  max-width:780px;
+  margin:24px 0 26px;
+  font-size:clamp(48px,6.5vw,94px);
+  line-height:.88;
+  letter-spacing:-.095em;
+}
+.social-copy h2 em {-webkit-text-stroke:1.2px #111}
+.social-copy>p:last-child {max-width:390px;font-size:14px;line-height:1.9;color:#55564f}
+.instagram-card {
+  isolation:isolate;
+  position:relative;
+  min-height:clamp(310px,32vw,420px);
+  padding:clamp(18px,2.2vw,28px);
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.22);
+  background:
+    radial-gradient(circle at 50% 48%,rgba(95,95,91,.52),transparent 43%),
+    linear-gradient(145deg,#252525 0%,#101010 72%);
+  color:#f5f5f0;
+  box-shadow:0 24px 65px rgba(17,17,17,.13);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,background .3s ease;
+}
+.instagram-card:hover {
+  color:#fff;
+  background:
+    radial-gradient(circle at 50% 48%,rgba(125,125,118,.56),transparent 45%),
+    linear-gradient(145deg,#292929 0%,#101010 72%);
+  transform:translateY(-7px);
+  box-shadow:0 32px 75px rgba(17,17,17,.2);
+}
+.instagram-orbit {
+  position:absolute;
+  z-index:-1;
+  left:50%;top:52%;
+  width:72%;aspect-ratio:1;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.instagram-orbit-one {width:78%}
+.instagram-orbit-two {width:58%;border-color:rgba(255,255,255,.1)}
+.instagram-card-top,.instagram-card-bottom {position:relative;z-index:1;font-size:9px;letter-spacing:.12em}
+.instagram-card-top {align-items:center}
+.instagram-arrow {display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(255,255,255,.42);border-radius:50%;font-size:16px;transition:background .25s,color .25s}
+.instagram-card:hover .instagram-arrow {background:#f5f5f0;color:#111}
+.instagram-center {position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;margin:auto 0}
+.instagram-mark {
+  display:grid;place-items:center;
+  width:clamp(88px,9vw,124px);height:clamp(88px,9vw,124px);
+  border:1px solid rgba(255,255,255,.75);
+  border-radius:30%;
+  font:300 clamp(68px,7vw,94px)/.9 var(--body);
+  transition:transform .45s cubic-bezier(.2,.8,.2,1);
+}
+.instagram-card:hover .instagram-mark {transform:rotate(-9deg) scale(1.04)}
+.instagram-handle {font-size:14px;letter-spacing:.09em}
+.instagram-card-bottom {padding-top:17px;border-top:1px solid rgba(255,255,255,.28);align-items:center}
+.instagram-card-bottom span:last-child {color:#bcbcb5;text-align:right}
+.instagram-card:focus-visible {outline:3px solid #777;outline-offset:5px}
+@media(max-width:850px) {
+  .social-content {grid-template-columns:1fr  minmax(260px,.8fr);gap:30px}
+  .social-copy h2 {font-size:clamp(44px,7vw,68px)}
+  .instagram-card {min-height:300px}
+}
+@media(max-width:650px) {
+  .social-section {padding-top:24px;padding-bottom:72px}
+  .social-section>.section-tag {gap:16px;align-items:flex-start}
+  .social-section>.section-tag span:last-child {max-width:48%;text-align:right}
+  .social-content {grid-template-columns:minmax(0,1fr);gap:28px;padding-top:38px}
+  .social-copy h2 {font-size:clamp(43px,11.8vw,66px);line-height:.91;margin:19px 0}
+  .social-copy>p:last-child {font-size:13px;max-width:460px}
+  .instagram-card {min-height:270px;padding:19px}
+  .instagram-mark {width:82px;height:82px;font-size:66px}
+  .instagram-card-bottom {font-size:8px;letter-spacing:.07em}
+}
+@media(max-width:380px) {
+  .social-copy h2 {font-size:42px}
+  .instagram-card {min-height:245px}
+  .instagram-card-top,.instagram-card-bottom {font-size:7px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .instagram-card,.instagram-mark,.instagram-arrow {transition:none}
+}
