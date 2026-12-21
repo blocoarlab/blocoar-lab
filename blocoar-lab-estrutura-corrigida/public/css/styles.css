@@ -1922,3 +1922,50 @@ a.contact-channel:hover .contact-channel-action{border-color:#555}
   .site-header .wordmark img{width:190px!important;height:62px!important}
   .site-header .main-nav{max-height:calc(100dvh - 80px)!important}
 }
+
+
+/* ANIMAÇÃO BLOCO + CRIAR — estado inicial seguro e entrada sequencial */
+.name-origin .origin-word,
+.name-origin .origin-plus{
+  opacity:1;
+  clip-path:none;
+  transform:none;
+}
+.name-origin.is-pending .origin-word,
+.name-origin.is-pending .origin-plus{
+  opacity:0;
+}
+.name-origin.is-pending .origin-block{
+  clip-path:inset(0 100% 0 0);
+  transform:translateY(7px);
+}
+.name-origin.is-pending .origin-plus{
+  transform:translateY(7px) scale(.7);
+}
+.name-origin.is-pending .origin-create{
+  clip-path:inset(0 100% 0 0);
+  transform:translateY(7px);
+}
+.name-origin.is-built .origin-block{
+  animation:blocoar-word-build .9s cubic-bezier(.16,1,.3,1) .05s both;
+}
+.name-origin.is-built .origin-plus{
+  animation:blocoar-plus-build .5s cubic-bezier(.16,1,.3,1) .62s both;
+}
+.name-origin.is-built .origin-create{
+  animation:blocoar-word-build .9s cubic-bezier(.16,1,.3,1) .88s both;
+}
+@keyframes blocoar-word-build{
+  from{opacity:0;clip-path:inset(0 100% 0 0);transform:translateY(7px)}
+  to{opacity:1;clip-path:inset(0);transform:translateY(0)}
+}
+@keyframes blocoar-plus-build{
+  from{opacity:0;transform:translateY(7px) scale(.7)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){
+  .name-origin.is-pending .origin-word,
+  .name-origin.is-pending .origin-plus{opacity:1;clip-path:none;transform:none}
+  .name-origin.is-built .origin-word,
+  .name-origin.is-built .origin-plus{animation:none;opacity:1;clip-path:none;transform:none}
+}
