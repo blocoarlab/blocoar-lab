@@ -14,3 +14,72 @@
 .footer-wordmark img{filter:invert(1)}
 @media(max-width:800px){.wordmark img{width:100px}.hero-brand-symbol{width:min(68%,270px)}}
 @media(max-width:520px){.wordmark img{width:92px}.wordmark span{font-size:11px}.hero-brand-symbol{width:min(70%,230px)}}
+
+
+/* BLOCOAR — ajuste responsivo dos PNGs oficiais */
+html, body { max-width: 100%; overflow-x: hidden; }
+img { max-width: 100%; }
+.site-header { gap: 18px; min-width: 0; }
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 1 auto;
+  min-width: 0;
+  gap: 5px;
+  letter-spacing: 0;
+}
+.wordmark img {
+  display: block;
+  flex: 0 1 auto;
+  width: clamp(138px, 14vw, 190px);
+  height: 48px;
+  object-fit: cover;
+  object-position: center 50%;
+  background: #fff;
+}
+.wordmark span { flex: 0 0 auto; font-size: 12px; letter-spacing: -.04em; margin-left: 1px; }
+.wordmark i { flex: 0 0 auto; }
+.main-nav { gap: clamp(12px, 1.7vw, 30px); white-space: nowrap; }
+.hero-brand-symbol {
+  display: block;
+  width: min(66%, 350px);
+  height: auto;
+  max-height: 84%;
+  object-fit: contain;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.hero-art { isolation: isolate; }
+.footer-wordmark img { filter: invert(1); }
+
+@media (max-width: 1000px) {
+  .site-header { padding-left: 4vw; padding-right: 4vw; }
+  .main-nav { gap: 12px; font-size: 9px; }
+  .nav-contact { padding: 10px 11px; }
+  .wordmark img { width: 145px; height: 42px; }
+}
+@media (max-width: 800px) {
+  .site-header { height: 74px; }
+  .wordmark img { width: 142px; height: 40px; }
+  .main-nav { top: 73px; white-space: normal; }
+  .main-nav a { padding-top: 5px; padding-bottom: 5px; }
+  .hero-brand-symbol { width: min(70%, 285px); max-height: 82%; }
+}
+@media (max-width: 520px) {
+  .site-header { height: 68px; gap: 8px; }
+  .wordmark img { width: 126px; height: 36px; }
+  .wordmark span { font-size: 10px; }
+  .wordmark i { font-size: 7px; }
+  .hero-brand-symbol { width: min(72%, 245px); }
+  .hero-art { right: 4vw; width: 85vw; }
+  .hero-meta { gap: 12px; }
+  .hero-meta span:last-child { text-align: right; }
+  .hero-foot { gap: 12px; }
+  .hero-foot span:last-child { text-align: right; }
+}
+@media (max-width: 360px) {
+  .wordmark img { width: 108px; height: 32px; }
+  .wordmark span { font-size: 9px; }
+  .menu-toggle { font-size: 10px; }
+}
