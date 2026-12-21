@@ -21,6 +21,13 @@
       setMenu(toggle.getAttribute("aria-expanded") !== "true");
     });
 
+    const currentPage = window.location.pathname.replace(/\\/$/, "") || "/index.html";
+    nav.querySelectorAll("a").forEach((link) => {
+      const linkPath = new URL(link.href, window.location.origin).pathname.replace(/\\/$/, "") || "/index.html";
+      if (linkPath === currentPage) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+
     nav.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => setMenu(false));
     });
