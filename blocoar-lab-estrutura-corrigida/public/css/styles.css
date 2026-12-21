@@ -648,3 +648,24 @@ body.menu-open::after {
  .home-next-grid { grid-template-columns:1fr; }
  .home-next-grid a { min-height:145px; }
 }
+
+
+/* BLOCOAR LAB — conexão com as redes sociais */
+.social-section { background:#e8e8e2; }
+.social-content { display:grid; grid-template-columns:1.25fr .75fr; gap:7vw; align-items:center; padding-top:62px; }
+.social-copy { max-width:700px; }
+.social-copy .eyebrow { color:#777; }
+.social-copy h2 { margin:22px 0 24px; font:700 clamp(42px,6.8vw,88px)/.91 var(--display); letter-spacing:-.09em; }
+.social-copy h2 em { color:transparent; -webkit-text-stroke:1px var(--ink); font-style:normal; }
+.social-copy>p:last-child { max-width:440px; color:#5f5f59; font-size:13px; line-height:1.85; }
+.instagram-card { min-height:300px; padding:22px; display:flex; flex-direction:column; justify-content:space-between; color:#f3f3f0; background:#171717; border:1px solid #171717; transition:background .25s,color .25s,transform .25s; }
+.instagram-card:hover { background:#f8f8f5; color:#111; transform:translateY(-5px); }
+.instagram-card-top,.instagram-card-bottom { display:flex; justify-content:space-between; gap:12px; font:9px var(--mono); letter-spacing:.09em; }
+.instagram-mark { align-self:center; font:100px/1 var(--body); font-weight:300; }
+.instagram-handle { align-self:center; font:600 15px var(--display); letter-spacing:.02em; }
+.instagram-card-bottom { padding-top:16px; border-top:1px solid currentColor; }
+@media(max-width:700px) {
+  .social-content { grid-template-columns:1fr; gap:28px; padding-top:42px; }
+  .social-copy h2 { font-size:clamp(42px,11vw,66px); }
+  .instagram-card { min-height:250px; }
+}
