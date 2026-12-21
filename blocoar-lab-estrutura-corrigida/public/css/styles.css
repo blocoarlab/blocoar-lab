@@ -1975,10 +1975,7 @@ a.contact-channel:hover .contact-channel-action{border-color:#555}
   .name-origin.is-built .origin-plus{animation:none;opacity:1;clip-path:none;transform:none}
 }
 
-/* Símbolo da Home — rotação sincronizada com a rolagem */
-.hero-art .hero-brand-symbol{
-  transform:translate(-50%,-50%)!important;
-  transform-origin:50% 50%!important;
-  rotate:0deg;
-  transition:none!important;
-}
+
+/* BLOCOAR — rotação real do símbolo controlada pela rolagem */
+.hero-art .hero-brand-symbol{transform:translate(-50%,-50%) rotate(var(--symbol-rotation, 0deg))!important;transform-origin:50% 50%!important;transition:none!important;will-change:transform}
+@media(prefers-reduced-motion:reduce){.hero-art .hero-brand-symbol{will-change:auto}}
