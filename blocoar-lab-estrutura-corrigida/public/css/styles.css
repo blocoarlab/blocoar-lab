@@ -1543,3 +1543,25 @@ a.contact-channel:hover .contact-channel-action{border-color:#555}
 /* LOGO OFICIAL — arquivo único logoblocoar.png em todas as aplicações */
 .wordmark img{object-fit:contain;object-position:center;background:transparent}
 .hero-brand-symbol{object-fit:contain}
+
+
+/* CABEÇALHO — logo ampliada sem distorção ou recorte */
+.site-header .wordmark img{
+  width:clamp(170px,17vw,220px);
+  height:58px;
+  object-fit:contain;
+  object-position:left center;
+  background:transparent;
+}
+@media(max-width:1000px){
+  .site-header .wordmark img{width:178px;height:54px}
+}
+@media(max-width:800px){
+  .site-header .wordmark img{width:166px;height:52px}
+}
+@media(max-width:520px){
+  .site-header .wordmark img{width:150px;height:46px}
+}
+@media(max-width:360px){
+  .site-header .wordmark img{width:136px;height:42px}
+}
