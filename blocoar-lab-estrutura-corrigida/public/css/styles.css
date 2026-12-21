@@ -987,3 +987,55 @@ body.menu-open::after {
   .contact-aside-art{height:135px}
   .contact-aside-title{margin:0 0 8px}
 }
+
+/* CONTATO — canais diretos em primeiro plano */
+.contact-direct-first{
+  display:grid;
+  grid-template-columns:minmax(230px,.72fr) minmax(0,1.28fr);
+  gap:clamp(28px,5vw,72px);
+  align-items:end;
+  padding:42px 0 48px;
+  border-bottom:1px solid var(--line);
+}
+.contact-direct-heading .eyebrow{color:#666;margin:0 0 17px}
+.contact-direct-heading h2{
+  margin:0 0 17px;
+  font:700 clamp(34px,4.2vw,56px)/.9 var(--display);
+  letter-spacing:-.09em;
+}
+.contact-direct-heading h2 em{
+  font-style:normal;color:transparent;-webkit-text-stroke:1px var(--ink)
+}
+.contact-direct-heading>p:last-child{
+  max-width:310px;margin:0;color:#666;font-size:12px;line-height:1.8
+}
+.contact-channel-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.contact-channel{
+  min-width:0;min-height:155px;padding:16px;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;
+  border:1px solid #c9c9c4;background:#e8e8e2;
+  transition:background .22s,color .22s,border-color .22s,transform .22s;
+}
+a.contact-channel:hover{background:#171717;color:#f3f3f0;border-color:#171717;transform:translateY(-3px)}
+.contact-channel-index,.contact-channel-action{font:8px var(--mono);letter-spacing:.09em;color:#777}
+a.contact-channel:hover .contact-channel-index,a.contact-channel:hover .contact-channel-action{color:#bdbdb6}
+.contact-channel strong{
+  display:block;max-width:100%;font:600 clamp(12px,1.25vw,16px) var(--display);
+  letter-spacing:-.035em;overflow-wrap:anywhere
+}
+.contact-channel-action{padding-top:12px;border-top:1px solid #c9c9c4;width:100%;color:#333}
+a.contact-channel:hover .contact-channel-action{border-color:#555}
+.contact-channel-disabled{background:transparent;color:#777;border-style:dashed}
+.contact-channel-disabled strong{color:#777}
+.contact-channel-disabled .contact-channel-action{border-color:#d0d0ca;color:#999}
+@media(max-width:850px){
+  .contact-direct-first{grid-template-columns:1fr;gap:25px;padding:34px 0 38px}
+  .contact-direct-heading h2{font-size:clamp(38px,7vw,54px)}
+  .contact-channel strong{font-size:clamp(12px,2vw,16px)}
+}
+@media(max-width:600px){
+  .contact-direct-first{padding:28px 0 32px}
+  .contact-channel-list{grid-template-columns:1fr}
+  .contact-channel{min-height:112px;padding:14px}
+  .contact-channel strong{font-size:16px}
+}
