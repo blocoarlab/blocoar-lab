@@ -430,3 +430,89 @@ body.menu-open::after {
 @media (prefers-reduced-motion: reduce) {
   body.menu-open::after { animation: none; }
 }
+
+
+/* BLOCOAR LAB — estação interativa de impressão 3D */
+.machine-section {
+  padding: 22px 4vw 18px;
+  color: #f3f3f0;
+  background: #171717;
+  overflow: hidden;
+  position: relative;
+}
+.machine-topline,.machine-bottomline {
+  display:flex;justify-content:space-between;gap:18px;
+  font:9px var(--mono);letter-spacing:.09em;color:#aaa;
+}
+.machine-topline {padding-bottom:18px;border-bottom:1px solid #484848}
+.machine-layout {
+  display:grid;grid-template-columns:minmax(280px,.78fr) minmax(0,1.22fr);
+  gap:5vw;align-items:center;padding:48px 0 42px;
+}
+.machine-copy {max-width:470px;position:relative;z-index:2}
+.machine-copy .eyebrow {color:#aaa}
+.machine-copy h2 {
+  font:700 clamp(48px,6.4vw,88px)/.88 var(--display);
+  letter-spacing:-.09em;margin:22px 0 26px;
+}
+.machine-copy h2 span {color:transparent;-webkit-text-stroke:1px #f3f3f0}
+.machine-copy>p:not(.eyebrow):not(.machine-hint) {
+  max-width:390px;color:#b9b9b4;font-size:13px;line-height:1.85;
+}
+.machine-actions {display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.machine-action {
+  min-height:46px;padding:0 16px;border:1px solid #777;background:transparent;
+  color:#f3f3f0;font:9px var(--mono);letter-spacing:.06em;cursor:pointer;
+  display:inline-flex;align-items:center;gap:28px;transition:background .2s,color .2s,border .2s;
+}
+.machine-action:hover {background:#f3f3f0;color:#111;border-color:#f3f3f0}
+.machine-action.primary {background:#f3f3f0;color:#111;border-color:#f3f3f0}
+.machine-action.primary:hover {background:#c9c9c4}
+.machine-action span {font-size:15px}
+.machine-hint {margin-top:22px;color:#777;font:8px var(--mono);letter-spacing:.08em}
+.printer-stage {
+  position:relative;min-width:0;height:clamp(340px,42vw,560px);
+  background:radial-gradient(ellipse at 50% 48%,#3a3a38 0%,#252524 48%,#1c1c1b 100%);
+  border:1px solid #484846;overflow:hidden;isolation:isolate;
+}
+.printer-stage-grid {
+  position:absolute;inset:0;opacity:.24;pointer-events:none;
+  background-image:linear-gradient(#777 1px,transparent 1px),linear-gradient(90deg,#777 1px,transparent 1px);
+  background-size:36px 36px;
+  mask-image:radial-gradient(ellipse at center,#000 10%,transparent 85%);
+}
+.printer-canvas-wrap {position:absolute;inset:0;z-index:1;touch-action:pan-y;cursor:grab}
+.printer-canvas-wrap:active {cursor:grabbing}
+.printer-canvas-wrap canvas {display:block;width:100%;height:100%}
+.printer-readout {
+  position:absolute;z-index:2;left:18px;right:18px;bottom:16px;
+  display:flex;justify-content:space-between;pointer-events:none;
+  font:9px var(--mono);letter-spacing:.1em;color:#e6e6e0;
+}
+.printer-stage-index {
+  position:absolute;z-index:2;right:18px;top:16px;
+  font:9px var(--mono);letter-spacing:.1em;color:#aaa;pointer-events:none;
+}
+.machine-bottomline {padding-top:16px;border-top:1px solid #484848}
+@media(max-width:850px) {
+  .machine-layout {grid-template-columns:1fr;gap:24px;padding:38px 0 30px}
+  .machine-copy {max-width:650px}
+  .machine-copy h2 {font-size:clamp(52px,10vw,82px)}
+  .printer-stage {height:clamp(340px,65vw,480px)}
+}
+@media(max-width:520px) {
+  .machine-section {padding:18px 4vw 16px}
+  .machine-topline,.machine-bottomline {font-size:7px;letter-spacing:.05em}
+  .machine-topline span:last-child,.machine-bottomline span:last-child {text-align:right}
+  .machine-layout {padding:32px 0 25px;gap:20px}
+  .machine-copy h2 {font-size:58px;margin:17px 0 20px}
+  .machine-copy>p:not(.eyebrow):not(.machine-hint) {font-size:12px}
+  .machine-actions {gap:8px}
+  .machine-action {min-height:43px;padding:0 11px;gap:14px;font-size:8px}
+  .printer-stage {height:340px}
+  .printer-readout {left:12px;right:12px;bottom:12px;font-size:8px}
+  .printer-stage-index {right:12px;top:12px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .machine-action {transition:none}
+}
