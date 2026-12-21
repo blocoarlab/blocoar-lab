@@ -1,58 +1,63 @@
-const toggle = document.querySelector(".menu-toggle");
-const nav = document.querySelector(".main-nav");
-const header = document.querySelector(".site-header");
+// BLOCOAR LAB — navegação responsiva e símbolo ligado à rolagem
+(() => {
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector(".main-nav");
+  const header = document.querySelector(".site-header");
+  const hero = document.querySelector(".hero");
+  const brandSymbol = document.querySelector(".hero-brand-symbol");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-if (toggle && nav && header) {
-  const setMenu = (open) => {
-    nav.classList.toggle("open", open);
-    header.classList.toggle("menu-open", open);
-    document.body.classList.toggle("menu-open", open);
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
-    const label = toggle.querySelector(".menu-label");
-    if (label) label.textContent = open ? "FECHAR" : "MENU";
-  };
+  if (toggle && nav && header) {
+    const setMenu = (open) => {
+      nav.classList.toggle("open", open);
+      document.body.classList.toggle("menu-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+      const label = toggle.querySelector(".menu-label");
+      if (label) label.textContent = open ? "FECHAR" : "MENU";
+    };
 
-  toggle.addEventListener("click", () => {
-    setMenu(toggle.getAttribute("aria-expanded") !== "true");
-  });
+    toggle.addEventListener("click", () => {
+      setMenu(toggle.getAttribute("aria-expanded") !== "true");
+    });
 
-  nav.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => setMenu(false));
-  });
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setMenu(false));
+    });
 
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") setMenu(false);
-  });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setMenu(false);
+    });
 
-  document.addEventListener("click", (event) => {
-    if (header.getAttribute("data-menu-lock") === "true") return;
-    if (!header.contains(event.target) && nav.classList.contains("open")) setMenu(false);
-  });
-}
+    document.addEventListener("click", (event) => {
+      if (nav.classList.contains("open") &&
+          !header.contains(event.target)) setMenu(false);
+    });
 
-// O símbolo oficial acompanha a rolagem, respeitando a preferência por movimento reduzido.
-const hero = document.querySelector(".hero");
-const brandSymbol = document.querySelector(".hero-brand-symbol");
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 800) setMenu(false);
+    });
+  }
 
-if (hero && brandSymbol && !reduceMotion) {
-  let ticking = false;
+  let scheduled = false;
+  const updateScrollEffects = () => {
+    const y = window.scrollY || 0;
+    if (header) header.classList.toggle("is-scrolled", y > 12);
 
-  const updateSymbolRotation = () => {
-    const scrollRange = Math.max(hero.offsetHeight * 1.35, 700);
-    const progress = Math.min(Math.max(window.scrollY / scrollRange, 0), 1);
-    const rotation = progress * 300;
-    brandSymbol.style.setProperty("--symbol-rotation", `${rotation.toFixed(1)}deg`);
-    ticking = false;
+    if (hero && brandSymbol && !reduceMotion) {
+      const range = Math.max(hero.offsetHeight * 1.35, 700);
+      const progress = Math.min(Math.max(y / range, 0), 1);
+      brandSymbol.style.setProperty("--symbol-rotation", `${(progress * 360).toFixed(1)}deg`);
+    }
+    scheduled = false;
   };
 
   window.addEventListener("scroll", () => {
-    if (!ticking) {
-      window.requestAnimationFrame(updateSymbolRotation);
-      ticking = true;
+    if (!scheduled) {
+      window.requestAnimationFrame(updateScrollEffects);
+      scheduled = true;
     }
   }, { passive: true });
 
-  updateSymbolRotation();
-}
+  updateScrollEffects();
+})();
