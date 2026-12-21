@@ -626,3 +626,25 @@ body.menu-open::after {
   .values-grid article:nth-child(2n) { padding-left:14px; border-left:1px solid var(--line); }
   .values-grid h4 { font-size:11px; margin-top:25px; }
 }
+
+/* BLOCOAR LAB — arquitetura multipágina */
+.inner-page { min-height:60vh; }
+.page-hero { min-height:390px; padding:24px 4vw 64px; display:flex; flex-direction:column; justify-content:space-between; background:radial-gradient(ellipse at 80% 45%,rgba(210,210,202,.58),transparent 48%),linear-gradient(128deg,#fafaf8 0%,#eeeeea 55%,#f8f8f5 100%); border-bottom:1px solid var(--line); }
+.page-hero-meta { display:flex; justify-content:space-between; gap:20px; font:9px var(--mono); letter-spacing:.09em; color:#666; }
+.page-hero .eyebrow { margin-top:64px; color:#666; }
+.page-hero h1 { margin:18px 0 0; font:700 clamp(58px,10vw,132px)/.86 var(--display); letter-spacing:-.095em; }
+.page-hero h1 em { color:transparent; -webkit-text-stroke:1px var(--ink); font-style:normal; }
+.home-next { background:#e8e8e2; }
+.home-next-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:42px; }
+.home-next-grid a { min-height:190px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; border:1px solid #bdbdb6; transition:background .2s,color .2s; }
+.home-next-grid a:hover { background:#171717; color:#f3f3f0; }
+.home-next-grid span { font:9px var(--mono); letter-spacing:.08em; opacity:.65; }
+.home-next-grid strong { font:600 clamp(19px,2.3vw,30px)/1.05 var(--display); letter-spacing:-.05em; }
+.inner-page .section-pad { padding-top:70px; padding-bottom:80px; }
+@media(max-width:650px) {
+ .page-hero { min-height:320px; padding-bottom:42px; }
+ .page-hero .eyebrow { margin-top:48px; }
+ .page-hero h1 { font-size:clamp(52px,13vw,76px); }
+ .home-next-grid { grid-template-columns:1fr; }
+ .home-next-grid a { min-height:145px; }
+}
