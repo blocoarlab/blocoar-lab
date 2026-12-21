@@ -131,7 +131,7 @@ async function startPrinter() {
       logoMesh=new THREE.Mesh(geometry,logoMat);
       logoMesh.position.set(0,1.075,.05);
       logoMesh.castShadow=true; logoMesh.receiveShadow=true;
-      logoMesh.scale.z=.025;
+      logoMesh.scale.y=.025;
       machine.add(logoMesh);
     } catch(error) {
       console.warn("BLOCOAR: não foi possível extrudar o SVG da logomarca.",error);
@@ -196,7 +196,7 @@ async function startPrinter() {
       if(running){
         progress=Math.min(1,progress+dt*.045);
         if(logoMesh){
-          if(logoMesh.geometry?.type==="ExtrudeGeometry") logoMesh.scale.z=.025+progress*.975;
+          if(logoMesh.geometry?.type==="ExtrudeGeometry") logoMesh.scale.y=.025+progress*.975;
           else logoMesh.scale.y=.03+progress*.97;
         }
         const sweep=Math.sin(progress*Math.PI*10)*.5+.5;
