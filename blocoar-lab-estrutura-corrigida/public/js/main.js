@@ -60,4 +60,20 @@
   }, { passive: true });
 
   updateScrollEffects();
+
+  // Assinatura cinética: as letras se aproximam ao entrar na área visível
+  const nameOrigin = document.querySelector("#name-origin");
+  if (nameOrigin) {
+    const formName = () => nameOrigin.classList.add("is-formed");
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        formName();
+        observer.disconnect();
+      }
+    }, { threshold: 0.55 });
+    observer.observe(nameOrigin);
+    nameOrigin.addEventListener("pointerenter", formName);
+    nameOrigin.addEventListener("focus", formName);
+  }
+
 })();
