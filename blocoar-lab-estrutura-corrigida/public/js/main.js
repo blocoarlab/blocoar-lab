@@ -53,7 +53,7 @@
 
     if (hero && brandSymbol) {
       // Rotação contínua: cada movimento de rolagem gira o símbolo.
-      const rotation = y * 0.35;
+      const rotation = y * 0.22;
       brandSymbol.style.setProperty("--symbol-rotation", `${rotation.toFixed(1)}deg`);
     }
     scheduled = false;
@@ -69,7 +69,7 @@
 
   updateScrollEffects();
 
-  // Interação sutil entre BLOCO e CRIAR, sem formar outra marca.
+  // Construção sequencial da assinatura: BLOCO, + e CRIAR.
   const nameOrigin = document.querySelector("#name-origin");
   if (nameOrigin) {
     const reduceNameMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -81,21 +81,11 @@
       nameOrigin.classList.add("is-pending");
       window.requestAnimationFrame(() => {
         window.requestAnimationFrame(() => {
-          window.setTimeout(() => {
-            nameOrigin.classList.remove("is-pending");
-            nameOrigin.classList.add("is-built");
-          }, 180);
+          nameOrigin.classList.remove("is-pending");
+          nameOrigin.classList.add("is-built");
         });
       });
     }
-    const toggleInteraction = () => nameOrigin.classList.toggle("is-active");
-    nameOrigin.addEventListener("click", toggleInteraction);
-    nameOrigin.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        toggleInteraction();
-      }
-    });
   }
 
 })();
