@@ -1585,3 +1585,23 @@ a.contact-channel:hover .contact-channel-action{border-color:#555}
 .name-origin.is-active .origin-plus{transform:rotate(45deg) scale(1.12);color:var(--ink);}
 @media(max-width:520px){.name-origin.is-active .origin-block{transform:translateX(5px)}.name-origin.is-active .origin-create{transform:translateX(-5px)}}
 @media(prefers-reduced-motion:reduce){.origin-word,.origin-plus{transition:none!important}}
+
+
+/* BLOCO + CRIAR — entrada construída em sequência e composição permanente */
+.name-origin{min-height:clamp(76px,9vw,112px);display:flex;align-items:center;}
+.origin-equation{display:flex!important;align-items:center;justify-content:space-between;gap:clamp(8px,1.5vw,18px);width:100%;}
+.origin-word,.origin-plus{opacity:0;}
+.origin-block{clip-path:inset(0 100% 0 0);transform:translateY(7px);}
+.origin-plus{transform:translateY(7px) scale(.7)!important;}
+.origin-create{clip-path:inset(0 100% 0 0);transform:translateY(7px);}
+.name-origin.is-built .origin-block{animation:origin-build-in .85s cubic-bezier(.16,1,.3,1) .05s forwards;}
+.name-origin.is-built .origin-plus{animation:origin-plus-in .45s cubic-bezier(.16,1,.3,1) .65s forwards;}
+.name-origin.is-built .origin-create{animation:origin-build-in .85s cubic-bezier(.16,1,.3,1) .9s forwards;}
+@keyframes origin-build-in{to{opacity:1;clip-path:inset(0);transform:translateY(0);}}
+@keyframes origin-plus-in{to{opacity:1;transform:translateY(0) scale(1)!important;}}
+.origin-plus{color:#858585!important;font-size:clamp(30px,3.5vw,43px)!important;font-weight:300!important;line-height:1!important;}
+.name-origin.is-active .origin-plus{transform:scale(1.12)!important;color:var(--ink)!important;}
+.name-origin.is-active .origin-block{letter-spacing:-.065em;}
+.name-origin.is-active .origin-create{letter-spacing:-.065em;}
+@media(max-width:520px){.name-origin{min-height:66px}.name-origin.is-active .origin-block{transform:translateX(5px)}.name-origin.is-active .origin-create{transform:translateX(-5px)}}
+@media(prefers-reduced-motion:reduce){.origin-block,.origin-plus,.origin-create{opacity:1!important;clip-path:none!important;transform:none!important;animation:none!important}}
