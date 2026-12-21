@@ -51,8 +51,9 @@
     const y = window.scrollY || 0;
     if (header) header.classList.toggle("is-scrolled", y > 12);
 
-    if (hero && brandSymbol && !reduceMotion) {
-      const range = Math.max(hero.offsetHeight * 1.35, 700);
+    if (hero && brandSymbol) {
+      // Uma volta completa ao longo da altura da seção inicial.
+      const range = Math.max(hero.offsetHeight, window.innerHeight, 1);
       const progress = Math.min(Math.max(y / range, 0), 1);
       brandSymbol.style.setProperty("--symbol-rotation", `${(progress * 360).toFixed(1)}deg`);
     }
@@ -65,6 +66,7 @@
       scheduled = true;
     }
   }, { passive: true });
+  window.addEventListener("resize", updateScrollEffects, { passive: true });
 
   updateScrollEffects();
 
