@@ -2347,3 +2347,72 @@ a.contact-channel:hover .contact-channel-action{border-color:#555}
 @media(max-width:800px){
   .hero-art{background:transparent!important;box-shadow:none!important}
 }
+
+
+/* BLOCOAR — fundo refinado; símbolo oficial preto e sem alterações */
+.hero{
+  background:
+    radial-gradient(ellipse at 76% 48%,rgba(205,205,197,.38) 0%,rgba(229,229,222,.16) 30%,transparent 58%),
+    radial-gradient(ellipse at 18% 16%,rgba(255,255,255,.98) 0%,transparent 48%),
+    linear-gradient(132deg,#fafaf8 0%,#efefeb 48%,#f6f6f2 100%)!important;
+}
+.hero::before{
+  width:min(92vw,1220px)!important;
+  right:-30vw!important;
+  top:-30%!important;
+  border:1px solid rgba(17,17,17,.105)!important;
+  box-shadow:
+    0 0 0 38px rgba(17,17,17,.018),
+    0 0 0 76px rgba(17,17,17,.013),
+    0 0 0 114px rgba(17,17,17,.009)!important;
+}
+.hero::after{
+  opacity:.12!important;
+  background-size:68px 68px!important;
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.16) 36%,#000 100%)!important;
+}
+.hero-art{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+.hero-art::before{
+  width:88%!important;
+  height:88%!important;
+  border:1px solid rgba(17,17,17,.13)!important;
+  border-radius:50%!important;
+  box-shadow:
+    0 0 0 26px rgba(17,17,17,.022),
+    0 0 0 54px rgba(17,17,17,.015),
+    inset 0 0 65px rgba(17,17,17,.018)!important;
+  animation:none!important;
+}
+.hero-art::after{
+  width:64%!important;
+  height:108%!important;
+  border:1px solid rgba(17,17,17,.085)!important;
+  border-radius:50%!important;
+  box-shadow:0 0 0 22px rgba(17,17,17,.012)!important;
+}
+.hero-art .art-grid{
+  opacity:.12!important;
+  background-image:
+    linear-gradient(rgba(17,17,17,.12) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(17,17,17,.12) 1px,transparent 1px)!important;
+  background-size:48px 48px!important;
+  mask-image:radial-gradient(ellipse at center,#000 5%,transparent 74%)!important;
+}
+.hero-art .hero-brand-symbol{
+  filter:none!important;
+  mix-blend-mode:normal!important;
+  opacity:1!important;
+  box-shadow:none!important;
+}
+.hero-art .art-label,.hero-art .art-index{
+  color:rgba(17,17,17,.62)!important;
+}
+@media(max-width:800px){
+  .hero-art{background:transparent!important;box-shadow:none!important}
+}
