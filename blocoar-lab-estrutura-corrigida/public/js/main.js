@@ -55,7 +55,8 @@
       // Uma volta completa ao longo da altura da seção inicial.
       const range = Math.max(hero.offsetHeight, window.innerHeight, 1);
       const progress = Math.min(Math.max(y / range, 0), 1);
-      brandSymbol.style.setProperty("--symbol-rotation", `${(progress * 360).toFixed(1)}deg`);
+      const rotation = progress * 360;
+      brandSymbol.style.rotate = `${rotation.toFixed(1)}deg`;
     }
     scheduled = false;
   };
