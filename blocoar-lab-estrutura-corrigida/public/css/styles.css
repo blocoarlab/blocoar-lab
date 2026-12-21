@@ -2472,3 +2472,62 @@ a.contact-channel:hover .contact-channel-action{border-color:#555}
   }
   .hero::after{opacity:.11!important;background-size:56px 56px,56px 56px,100% 100%!important}
 }
+
+/* BLOCOAR — atmosfera contínua para toda a página inicial */
+body:has(main > .hero){
+  position:relative;
+  isolation:isolate;
+  background:#e8e9e9!important;
+}
+body:has(main > .hero)::before{
+  content:"";
+  position:fixed;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse 58% 46% at 76% 14%,rgba(151,154,158,.34) 0%,rgba(183,185,188,.18) 42%,transparent 76%),
+    radial-gradient(ellipse 48% 58% at 8% 38%,rgba(255,255,255,.92) 0%,rgba(255,255,255,.42) 48%,transparent 78%),
+    radial-gradient(ellipse 70% 52% at 88% 88%,rgba(160,163,166,.24) 0%,transparent 72%),
+    linear-gradient(132deg,#f7f7f6 0%,#e5e6e6 43%,#dfe1e2 72%,#f1f1f0 100%);
+}
+body:has(main > .hero) main{
+  position:relative;
+  background:transparent!important;
+}
+body:has(main > .hero) main > .hero,
+body:has(main > .hero) main > .machine-section,
+body:has(main > .hero) main > .home-next,
+body:has(main > .hero) main > .home-products,
+body:has(main > .hero) main > .social-section{
+  background-color:transparent!important;
+  background-image:none!important;
+}
+body:has(main > .hero) main > .hero{
+  background:
+    radial-gradient(ellipse 48% 72% at 80% 50%,rgba(160,163,166,.22),transparent 72%),
+    linear-gradient(115deg,rgba(255,255,255,.18),rgba(210,212,214,.08))!important;
+}
+body:has(main > .hero) main > .hero::before{
+  border-color:rgba(50,53,56,.12)!important;
+  box-shadow:0 0 0 36px rgba(50,53,56,.035),0 0 0 76px rgba(50,53,56,.025),0 0 0 118px rgba(50,53,56,.016)!important;
+}
+body:has(main > .hero) main > .hero::after{
+  opacity:.19!important;
+  background-image:
+    linear-gradient(rgba(45,48,52,.065) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(45,48,52,.065) 1px,transparent 1px)!important;
+  background-size:68px 68px!important;
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.12) 28%,#000 100%)!important;
+}
+/* Remove o losango/triângulo decorativo da assinatura, sem alterar BLOCO + CRIAR. */
+.hero-copy .name-origin::after{content:none!important;display:none!important}
+@media(max-width:800px){
+  body:has(main > .hero)::before{
+    background:
+      radial-gradient(ellipse 82% 42% at 78% 34%,rgba(151,154,158,.30),transparent 76%),
+      radial-gradient(ellipse 78% 48% at 12% 5%,rgba(255,255,255,.9),transparent 78%),
+      linear-gradient(145deg,#f7f7f6 0%,#e4e5e5 58%,#f0f0ef 100%);
+  }
+  body:has(main > .hero) main > .hero::after{opacity:.13!important;background-size:54px 54px!important}
+}
