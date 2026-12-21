@@ -70,7 +70,7 @@
         formName();
         observer.disconnect();
       }
-    }, { threshold: 0.55 });
+    }, { threshold: 0.35, rootMargin: "0px 0px -5% 0px" });
     observer.observe(nameOrigin);
     nameOrigin.addEventListener("pointerenter", formName);
     nameOrigin.addEventListener("focus", formName);
