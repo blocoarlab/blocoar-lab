@@ -52,11 +52,9 @@
     if (header) header.classList.toggle("is-scrolled", y > 12);
 
     if (hero && brandSymbol) {
-      // Uma volta completa ao longo da altura da seção inicial.
-      const range = Math.max(hero.offsetHeight, window.innerHeight, 1);
-      const progress = Math.min(Math.max(y / range, 0), 1);
-      const rotation = progress * 360;
-      brandSymbol.style.setProperty('--symbol-rotation', `${rotation.toFixed(1)}deg`);
+      // Rotação contínua: cada movimento de rolagem gira o símbolo.
+      const rotation = y * 0.35;
+      brandSymbol.style.setProperty("--symbol-rotation", `${rotation.toFixed(1)}deg`);
     }
     scheduled = false;
   };
@@ -75,15 +73,20 @@
   const nameOrigin = document.querySelector("#name-origin");
   if (nameOrigin) {
     const reduceNameMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    nameOrigin.classList.add("is-pending");
+    nameOrigin.classList.remove("is-built");
     if (reduceNameMotion) {
-      nameOrigin.classList.add("is-built");
       nameOrigin.classList.remove("is-pending");
+      nameOrigin.classList.add("is-built");
     } else {
-      window.setTimeout(() => {
-        nameOrigin.classList.remove("is-pending");
-        nameOrigin.classList.add("is-built");
-      }, 650);
+      nameOrigin.classList.add("is-pending");
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          window.setTimeout(() => {
+            nameOrigin.classList.remove("is-pending");
+            nameOrigin.classList.add("is-built");
+          }, 180);
+        });
+      });
     }
     const toggleInteraction = () => nameOrigin.classList.toggle("is-active");
     nameOrigin.addEventListener("click", toggleInteraction);
