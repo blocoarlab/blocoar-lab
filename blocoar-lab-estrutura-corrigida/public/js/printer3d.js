@@ -1,7 +1,29 @@
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
-
 const host = document.getElementById("printer-canvas");
-if (host) {
+
+function showPrinterFallback(message) {
+  if (!host) return;
+  host.innerHTML = `
+    <div class="printer-fallback" role="img" aria-label="Ilustração de uma impressora 3D">
+      <div class="fallback-frame"><i></i><b></b><span></span><em></em></div>
+      <div class="fallback-bed"><i></i></div>
+      <div class="fallback-object"></div>
+      <div class="fallback-caption">BLOCOAR / FABRICAÇÃO DIGITAL</div>
+    </div>`;
+  const status = document.getElementById("printer-status");
+  if (status) status.textContent = message || "VISUALIZAÇÃO ILUSTRADA";
+}
+
+async function startPrinter() {
+if (!host) return;
+let THREE;
+try {
+  THREE = await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
+} catch (error) {
+  console.error("BLOCOAR: não foi possível carregar Three.js", error);
+  showPrinterFallback("MODO DE VISUALIZAÇÃO ALTERNATIVO");
+  return;
+}
+try {
   const status = document.getElementById("printer-status");
   const progressLabel = document.getElementById("printer-progress");
   const toggle = document.getElementById("print-toggle");
@@ -165,4 +187,10 @@ if (host) {
     renderer.render(scene,camera);
   }
   requestAnimationFrame(animate);
+} catch (error) {
+  console.error("BLOCOAR: falha ao iniciar a impressora 3D", error);
+  showPrinterFallback("MODO DE VISUALIZAÇÃO ALTERNATIVO");
 }
+}
+
+startPrinter();
