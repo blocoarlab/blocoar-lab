@@ -71,7 +71,17 @@
   // Interação sutil entre BLOCO e CRIAR, sem formar outra marca.
   const nameOrigin = document.querySelector("#name-origin");
   if (nameOrigin) {
-    window.setTimeout(() => nameOrigin.classList.add("is-built"), 650);
+    const reduceNameMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    nameOrigin.classList.add("is-pending");
+    if (reduceNameMotion) {
+      nameOrigin.classList.add("is-built");
+      nameOrigin.classList.remove("is-pending");
+    } else {
+      window.setTimeout(() => {
+        nameOrigin.classList.remove("is-pending");
+        nameOrigin.classList.add("is-built");
+      }, 650);
+    }
     const toggleInteraction = () => nameOrigin.classList.toggle("is-active");
     nameOrigin.addEventListener("click", toggleInteraction);
     nameOrigin.addEventListener("keydown", (event) => {
