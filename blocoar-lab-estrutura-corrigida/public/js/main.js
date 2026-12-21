@@ -74,6 +74,41 @@
     observer.observe(nameOrigin);
     nameOrigin.addEventListener("pointerenter", formName);
     nameOrigin.addEventListener("focus", formName);
+
+    // Interação sutil: a letra mais próxima do ponteiro ganha destaque.
+    const letters = [...nameOrigin.querySelectorAll(".origin-letters span")];
+    const clearLetterFocus = () => {
+      nameOrigin.classList.remove("has-active-letter");
+      letters.forEach((letter) => letter.classList.remove("is-active", "is-neighbor"));
+    };
+    nameOrigin.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse") return;
+      const targetX = event.clientX;
+      let closest = 0;
+      let distance = Infinity;
+      letters.forEach((letter, index) => {
+        const rect = letter.getBoundingClientRect();
+        const center = rect.left + rect.width / 2;
+        const nextDistance = Math.abs(targetX - center);
+        if (nextDistance < distance) { distance = nextDistance; closest = index; }
+      });
+      letters.forEach((letter, index) => {
+        letter.classList.toggle("is-active", index === closest);
+        letter.classList.toggle("is-neighbor", Math.abs(index - closest) === 1);
+      });
+      nameOrigin.classList.add("has-active-letter");
+    });
+    nameOrigin.addEventListener("pointerleave", clearLetterFocus);
+    nameOrigin.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "touch") {
+        const target = document.elementFromPoint(event.clientX, event.clientY);
+        const letter = target && target.closest(".origin-letters span");
+        if (!letter) return;
+        clearLetterFocus();
+        letter.classList.add("is-active");
+        nameOrigin.classList.add("has-active-letter");
+      }
+    });
   }
 
 })();
